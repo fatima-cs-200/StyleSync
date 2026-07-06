@@ -1,0 +1,5 @@
+config/groq.php
+config/database.php
+*.log
+Thumbs.db
+.DS_Store

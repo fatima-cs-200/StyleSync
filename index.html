@@ -1,0 +1,1469 @@
+cat > /home/claude/index_fixed.html << 'ENDOFFILE'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleSync — AI-Powered Outfit Coordination</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/ai-assistant.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0D0D0D; --ink2: #1C1C1C; --ink3: #2A2A2A;
+  --slate: #141420; --gold: #C9A96E; --gold2: #E8CC96; --gold3: #8B6F3A;
+  --cream: #F5EDD6; --cream2: #EDE0C4; --cream3: #D6C9A8;
+  --mist: #9A9080; --white: #FDFAF5; --danger: #C0392B; --success: #2E7D52;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease2: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--sans); background: var(--ink); color: var(--cream); overflow-x: hidden; cursor: default; }
+body::before {
+  content: ''; position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9999; opacity: .35;
+}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--ink2); }
+::-webkit-scrollbar-thumb { background: var(--gold3); border-radius: 2px; }
+h1,h2,h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; }
+h1 { font-size: clamp(3rem, 7vw, 7rem); }
+h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+h3 { font-size: 1.5rem; }
+.container { max-width: 1320px; margin: 0 auto; padding: 0 40px; }
+.gold-line { display: block; width: 40px; height: 1px; background: var(--gold); }
+.serif { font-family: var(--serif); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; border: none; cursor: pointer;
+  transition: all 0.3s var(--ease); position: relative; overflow: hidden;
+}
+.btn::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,.08); opacity: 0; transition: opacity 0.3s; }
+.btn:hover::after { opacity: 1; }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--gold); color: var(--ink); padding: 14px 32px; border-radius: 2px; }
+.btn-primary:hover { background: var(--gold2); }
+.btn-outline { background: transparent; color: var(--cream); border: 1px solid rgba(201,169,110,.4); padding: 13px 31px; border-radius: 2px; }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.btn-ghost { background: transparent; color: var(--mist); padding: 8px 0; font-size: 11px; letter-spacing: 1px; }
+.btn-ghost:hover { color: var(--gold); }
+.btn-icon { background: transparent; border: none; color: var(--cream); width: 40px; height: 40px; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center; transition: all .25s; cursor: pointer; }
+.btn-icon:hover { background: rgba(201,169,110,.12); color: var(--gold); }
+.announcement { background: var(--gold); color: var(--ink); text-align: center; padding: 10px; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.announcement span { margin: 0 20px; }
+.header { position: sticky; top: 0; z-index: 500; background: rgba(13,13,13,.92); backdrop-filter: blur(24px) saturate(1.5); border-bottom: 1px solid rgba(201,169,110,.12); transition: all 0.4s var(--ease); }
+.header-inner { display: flex; align-items: center; height: 72px; gap: 32px; }
+.logo { flex-shrink: 0; text-decoration: none; display: flex; flex-direction: column; }
+.logo-text { font-family: var(--serif); font-size: 26px; font-weight: 500; color: var(--cream); letter-spacing: -0.5px; line-height: 1; }
+.logo-text span { color: var(--gold); }
+.logo-sub { font-size: 7px; letter-spacing: 3px; color: var(--mist); text-transform: uppercase; margin-top: 3px; }
+.main-nav { display: flex; gap: 32px; flex: 1; justify-content: center; }
+.nav-link { font-size: 11px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: var(--mist); text-decoration: none; cursor: pointer; position: relative; transition: color .25s; background: none; border: none; font-family: var(--sans); }
+.nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--gold); transition: width 0.3s var(--ease); }
+.nav-link:hover, .nav-link.active { color: var(--cream); }
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+.header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.search-wrap { display: flex; align-items: center; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 2px; padding: 8px 14px; gap: 8px; transition: border-color .25s; }
+.search-wrap:focus-within { border-color: rgba(201,169,110,.4); }
+.search-wrap input { background: none; border: none; outline: none; color: var(--cream); font-family: var(--sans); font-size: 12px; width: 140px; }
+.search-wrap input::placeholder { color: var(--mist); }
+.cart-btn { position: relative; background: var(--gold); border: none; color: var(--ink); width: 42px; height: 42px; border-radius: 2px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .25s; }
+.cart-btn:hover { background: var(--gold2); }
+.cart-badge { position: absolute; top: -6px; right: -6px; background: var(--danger); color: #fff; font-size: 9px; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); }
+.auth-btn { font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; background: transparent; border: 1px solid rgba(201,169,110,.3); color: var(--mist); padding: 8px 14px; border-radius: 2px; cursor: pointer; transition: all .25s; white-space: nowrap; }
+.auth-btn:hover { border-color: var(--gold); color: var(--gold); }
+.auth-btn.logged-in { color: var(--gold); border-color: rgba(201,169,110,.4); }
+.hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; background: linear-gradient(135deg, #0D0D0D 0%, #141420 50%, #0D0D0D 100%); }
+.hero-bg { position: absolute; inset: 0; overflow: hidden; }
+.hero-bg-img { position: absolute; right: 0; top: 0; bottom: 0; width: 55%; background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&fit=crop') center/cover no-repeat; opacity: .3; mask-image: linear-gradient(to right, transparent 0%, black 30%); -webkit-mask-image: linear-gradient(to right, transparent 0%, black 30%); }
+.hero-grid-lines { position: absolute; inset: 0; background-image: linear-gradient(rgba(201,169,110,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(201,169,110,.04) 1px, transparent 1px); background-size: 80px 80px; }
+.hero-orb { position: absolute; border-radius: 50%; filter: blur(120px); pointer-events: none; }
+.hero-orb-1 { width: 600px; height: 600px; right: -100px; top: -100px; background: radial-gradient(circle, rgba(201,169,110,.08), transparent 70%); animation: orbFloat 8s ease-in-out infinite; }
+.hero-orb-2 { width: 400px; height: 400px; left: 20%; bottom: -50px; background: radial-gradient(circle, rgba(20,20,32,.9), transparent 70%); animation: orbFloat 12s ease-in-out infinite reverse; }
+@keyframes orbFloat { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(30px,-20px) scale(1.05)} 66%{transform:translate(-15px,10px) scale(.97)} }
+.hero-content { position: relative; z-index: 2; max-width: 680px; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 28px; }
+.hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+.hero-title { font-family: var(--serif); font-size: clamp(3.5rem, 8vw, 7.5rem); font-weight: 300; line-height: 1; color: var(--cream); margin-bottom: 28px; }
+.hero-title em { font-style: italic; color: var(--gold); display: block; }
+.hero-title strong { font-weight: 600; display: block; }
+.hero-desc { font-size: 16px; color: var(--mist); line-height: 1.8; max-width: 440px; margin-bottom: 48px; font-weight: 300; }
+.hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.hero-stats { display: flex; gap: 48px; margin-top: 72px; padding-top: 40px; border-top: 1px solid rgba(201,169,110,.12); }
+.stat-num { font-family: var(--serif); font-size: 2.5rem; color: var(--gold); font-weight: 300; }
+.stat-label { font-size: 10px; letter-spacing: 2px; color: var(--mist); text-transform: uppercase; margin-top: 4px; }
+.reveal { opacity: 0; transform: translateY(32px); }
+.reveal.visible { animation: revealUp 0.8s var(--ease2) forwards; }
+@keyframes revealUp { to { opacity: 1; transform: translateY(0); } }
+.reveal-delay-1{animation-delay:.1s} .reveal-delay-2{animation-delay:.2s} .reveal-delay-3{animation-delay:.3s} .reveal-delay-4{animation-delay:.4s}
+.marquee-section { border-top: 1px solid rgba(201,169,110,.12); border-bottom: 1px solid rgba(201,169,110,.12); background: var(--ink2); overflow: hidden; padding: 16px 0; }
+.marquee-track { display: flex; gap: 0; white-space: nowrap; animation: marquee 30s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.marquee-item { display: inline-flex; align-items: center; gap: 20px; padding: 0 32px; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--mist); }
+.marquee-item span { color: var(--gold); }
+.marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold3); }
+.section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; }
+.section-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+.section-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+.section-title { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem); color: var(--cream); font-weight: 400; }
+.filter-section { padding: 40px 0; background: var(--ink2); border-bottom: 1px solid rgba(201,169,110,.1); }
+.filter-row { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+.filter-group { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.filter-label { font-size: 9px; font-weight: 800; letter-spacing: 2.5px; color: var(--gold); text-transform: uppercase; white-space: nowrap; }
+.filter-divider { width: 1px; height: 32px; background: rgba(201,169,110,.15); flex-shrink: 0; }
+.color-swatch { position: relative; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: all .25s var(--ease); flex-shrink: 0; }
+.color-swatch:hover { transform: scale(1.2); }
+.color-swatch.active { border-color: var(--gold); box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--gold); transform: scale(1.15); }
+.occ-pill { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 7px 16px; border-radius: 2px; cursor: pointer; background: transparent; color: var(--mist); border: 1px solid rgba(201,169,110,.18); transition: all .25s var(--ease); }
+.occ-pill:hover { color: var(--cream); border-color: rgba(201,169,110,.4); }
+.occ-pill.active { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.filter-clear { font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; background: none; border: none; color: var(--mist); cursor: pointer; transition: color .2s; display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.filter-clear:hover { color: var(--danger); }
+.ai-bar { display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, rgba(201,169,110,.08), rgba(201,169,110,.04)); border: 1px solid rgba(201,169,110,.2); border-radius: 2px; padding: 14px 20px; margin-top: 20px; font-size: 13px; color: var(--cream2); animation: fadeSlideIn .4s var(--ease); }
+.ai-bar-icon { color: var(--gold); font-size: 18px; flex-shrink: 0; }
+@keyframes fadeSlideIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+.cat-tabs { display: flex; gap: 0; border-bottom: 1px solid rgba(201,169,110,.1); margin-bottom: 40px; }
+.cat-tab { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; background: none; border: none; color: var(--mist); padding: 14px 24px; cursor: pointer; position: relative; transition: color .25s; }
+.cat-tab::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 0; height: 1px; background: var(--gold); transition: width .3s var(--ease); }
+.cat-tab:hover { color: var(--cream); }
+.cat-tab.active { color: var(--gold); }
+.cat-tab.active::after { width: 100%; }
+.cat-tab .count { font-size: 9px; color: var(--mist); margin-left: 5px; }
+.results-count { margin-left: auto; font-size: 11px; color: var(--mist); padding: 14px 0; }
+.results-count strong { color: var(--gold); }
+.products-section { padding: 60px 0 80px; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2px; }
+.loading-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2px; }
+.skeleton-card { background: var(--ink2); height: 460px; position: relative; overflow: hidden; }
+.skeleton-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(201,169,110,.05), transparent); animation: shimmer 1.5s infinite; }
+@keyframes shimmer { from{transform:translateX(-100%)} to{transform:translateX(100%)} }
+.product-card { position: relative; overflow: hidden; cursor: pointer; background: var(--ink2); transition: transform .4s var(--ease); }
+.product-card:hover { z-index: 2; }
+.product-card-img { position: relative; height: 380px; overflow: hidden; background: var(--ink3); }
+.product-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.product-card:hover .product-card-img img { transform: scale(1.08); }
+.product-badge { position: absolute; top: 16px; left: 16px; background: var(--gold); color: var(--ink); font-size: 9px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 10px; border-radius: 1px; z-index: 1; }
+.product-badge.hot { background: var(--danger); color: #fff; }
+.product-badge.new { background: var(--ink); color: var(--gold); border: 1px solid var(--gold3); }
+.product-card-overlay { position: absolute; inset: 0; background: rgba(13,13,13,.5); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 24px; opacity: 0; transition: opacity .3s; }
+.product-card:hover .product-card-overlay { opacity: 1; }
+.quick-actions { display: flex; gap: 8px; transform: translateY(16px); transition: transform .35s var(--ease); }
+.product-card:hover .quick-actions { transform: translateY(0); }
+.quick-btn { font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 20px; border-radius: 1px; border: none; cursor: pointer; transition: all .2s; backdrop-filter: blur(8px); }
+.quick-btn-cart { background: var(--gold); color: var(--ink); }
+.quick-btn-cart:hover { background: var(--gold2); }
+.quick-btn-view { background: rgba(13,13,13,.8); color: var(--cream); border: 1px solid rgba(201,169,110,.3); }
+.quick-btn-view:hover { border-color: var(--gold); color: var(--gold); }
+.wish-btn { position: absolute; top: 14px; right: 14px; background: rgba(13,13,13,.7); border: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; color: var(--mist); transition: all .25s; font-size: 15px; backdrop-filter: blur(8px); }
+.wish-btn:hover { color: #e74c3c; background: rgba(13,13,13,.9); }
+.wish-btn.active { color: #e74c3c; }
+.color-pip { position: absolute; bottom: 12px; right: 12px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(255,255,255,.3); z-index: 1; }
+.product-card-info { padding: 20px 20px 24px; }
+.product-cat { font-size: 9px; font-weight: 800; letter-spacing: 2.5px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
+.product-name { font-family: var(--serif); font-size: 18px; font-weight: 400; color: var(--cream); margin-bottom: 6px; line-height: 1.3; cursor: pointer; }
+.product-name:hover { color: var(--gold); }
+.product-occasions { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.product-occ-tag { font-size: 9px; color: var(--mist); letter-spacing: 1px; text-transform: capitalize; border: 1px solid rgba(154,144,128,.2); padding: 2px 7px; border-radius: 1px; }
+.product-price { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--cream); }
+.empty-state { grid-column: 1/-1; text-align: center; padding: 100px 20px; }
+.empty-state h3 { font-family: var(--serif); font-size: 2.5rem; font-weight: 400; color: var(--cream); margin-bottom: 16px; }
+.empty-state p { color: var(--mist); margin-bottom: 28px; }
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 800; opacity: 0; pointer-events: none; transition: opacity .4s; backdrop-filter: blur(4px); }
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal { position: fixed; top: 0; right: 0; bottom: 0; width: min(680px, 100vw); background: var(--ink2); z-index: 900; transform: translateX(100%); transition: transform .5s var(--ease); overflow-y: auto; display: flex; flex-direction: column; }
+.modal.open { transform: translateX(0); }
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: 24px 36px; border-bottom: 1px solid rgba(201,169,110,.1); position: sticky; top: 0; background: var(--ink2); z-index: 2; }
+.modal-title { font-family: var(--serif); font-size: 14px; font-weight: 400; color: var(--mist); letter-spacing: 2px; text-transform: uppercase; }
+.modal-close { background: none; border: none; color: var(--mist); font-size: 20px; cursor: pointer; transition: color .2s; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; }
+.modal-close:hover { color: var(--cream); }
+.modal-body { padding: 0 36px 40px; flex: 1; }
+.modal-img { width: calc(100% + 72px); margin: 0 -36px 36px; height: 420px; object-fit: cover; }
+.modal-cat { font-size: 9px; font-weight: 800; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+.modal-name { font-family: var(--serif); font-size: 2.2rem; font-weight: 400; color: var(--cream); margin-bottom: 12px; line-height: 1.2; }
+.modal-price { font-family: var(--serif); font-size: 2rem; color: var(--gold2); margin-bottom: 24px; }
+.modal-desc { font-size: 14px; color: var(--mist); line-height: 1.8; margin-bottom: 24px; font-weight: 300; }
+.modal-meta { margin-bottom: 24px; }
+.modal-meta-row { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; font-size: 13px; }
+.modal-meta-label { font-weight: 600; color: var(--cream2); min-width: 90px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+.modal-meta-val { color: var(--mist); }
+.modal-occ-tag { font-size: 10px; padding: 4px 10px; border: 1px solid rgba(201,169,110,.2); color: var(--cream2); border-radius: 1px; text-transform: capitalize; }
+.modal-ai-tip { background: linear-gradient(135deg, rgba(201,169,110,.07), rgba(201,169,110,.03)); border: 1px solid rgba(201,169,110,.2); border-radius: 2px; padding: 18px 20px; margin-bottom: 28px; }
+.modal-ai-tip-label { font-size: 9px; font-weight: 800; letter-spacing: 2.5px; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.modal-ai-tip-text { font-size: 13px; color: var(--cream2); line-height: 1.7; font-weight: 300; }
+.modal-harmony-row { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
+.harmony-chip { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--mist); background: rgba(255,255,255,.04); border: 1px solid rgba(201,169,110,.1); padding: 4px 10px; border-radius: 1px; }
+.harmony-dot { width: 8px; height: 8px; border-radius: 50%; }
+.modal-actions { display: flex; gap: 12px; margin-bottom: 36px; }
+.modal-actions .btn-primary { flex: 1; padding: 16px; font-size: 11px; letter-spacing: 2px; }
+.modal-actions .btn-outline { padding: 15px 20px; }
+.modal-recs-title { font-size: 10px; font-weight: 800; letter-spacing: 2.5px; color: var(--gold); text-transform: uppercase; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.modal-recs-title::after { content: ''; flex: 1; height: 1px; background: rgba(201,169,110,.15); }
+.modal-recs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rec-card { background: var(--ink3); border: 1px solid rgba(201,169,110,.08); cursor: pointer; transition: border-color .25s; overflow: hidden; }
+.rec-card:hover { border-color: rgba(201,169,110,.3); }
+.rec-card-img { height: 160px; overflow: hidden; position: relative; }
+.rec-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.rec-card:hover .rec-card-img img { transform: scale(1.06); }
+.rec-score { position: absolute; top: 8px; right: 8px; background: rgba(13,13,13,.8); color: var(--gold); font-size: 9px; font-weight: 800; padding: 3px 7px; border: 1px solid rgba(201,169,110,.3); backdrop-filter: blur(6px); }
+.rec-card-info { padding: 12px 14px 14px; }
+.rec-card-name { font-family: var(--serif); font-size: 15px; color: var(--cream); margin-bottom: 4px; }
+.rec-card-price { font-size: 14px; color: var(--gold2); }
+.builder-section { padding: 80px 0; background: linear-gradient(180deg, var(--ink2) 0%, var(--slate) 100%); border-top: 1px solid rgba(201,169,110,.1); }
+.builder-layout { display: grid; grid-template-columns: 420px 1fr; gap: 48px; margin-top: 48px; }
+.builder-preview { background: var(--ink3); border: 1px solid rgba(201,169,110,.12); padding: 32px; }
+.builder-preview-title { font-size: 9px; font-weight: 800; letter-spacing: 3px; color: var(--mist); text-transform: uppercase; margin-bottom: 24px; }
+.outfit-slots { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+.outfit-slot { position: relative; cursor: pointer; border: 1px dashed rgba(201,169,110,.2); aspect-ratio: 3/4; overflow: hidden; transition: border-color .25s; background: var(--ink2); display: flex; align-items: center; justify-content: center; }
+.outfit-slot:hover { border-color: rgba(201,169,110,.5); }
+.outfit-slot.filled { border-style: solid; border-color: rgba(201,169,110,.3); }
+.slot-empty { text-align: center; color: var(--mist); padding: 12px; }
+.slot-empty-icon { font-size: 28px; margin-bottom: 8px; opacity: .5; }
+.slot-empty-label { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; }
+.slot-filled img { width: 100%; height: 100%; object-fit: cover; }
+.slot-filled-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 8px; background: linear-gradient(transparent, rgba(0,0,0,.8)); }
+.slot-filled-name { font-size: 10px; color: var(--cream); font-weight: 600; }
+.slot-filled-price { font-size: 10px; color: var(--gold); }
+.slot-remove { position: absolute; top: 6px; right: 6px; background: rgba(0,0,0,.7); border: none; color: var(--mist); width: 22px; height: 22px; border-radius: 50%; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: color .2s; }
+.slot-remove:hover { color: var(--danger); }
+.score-display { background: var(--ink2); border: 1px solid rgba(201,169,110,.1); padding: 20px; margin-bottom: 20px; display: flex; align-items: center; gap: 20px; }
+.score-ring { position: relative; width: 72px; height: 72px; flex-shrink: 0; }
+.score-ring svg { transform: rotate(-90deg); }
+.score-ring-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--gold); }
+.score-text-title { font-family: var(--serif); font-size: 17px; color: var(--cream); margin-bottom: 4px; }
+.score-text-desc { font-size: 12px; color: var(--mist); line-height: 1.5; }
+.builder-actions { display: flex; gap: 10px; }
+.builder-actions .btn { flex: 1; padding: 13px; font-size: 10px; letter-spacing: 1.5px; }
+
+/* ── GENDER SELECTOR (NEW) ─────────────────────────────── */
+.gender-selector {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px; flex-wrap: wrap; padding: 14px 0 0;
+}
+.gender-label {
+  font-size: 9px; font-weight: 800; letter-spacing: 2.5px;
+  color: var(--gold); text-transform: uppercase; margin-right: 4px;
+}
+.gender-btn {
+  font-family: var(--sans); font-size: 11px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 7px 16px; border: 1px solid rgba(201,169,110,.2);
+  background: transparent; color: var(--mist); cursor: pointer;
+  transition: all .2s; border-radius: 2px;
+}
+.gender-btn:hover { color: var(--cream); border-color: rgba(201,169,110,.4); }
+.gender-btn.active { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+.selector-tabs { display: flex; gap: 0; margin-bottom: 24px; border-bottom: 1px solid rgba(201,169,110,.1); }
+.sel-tab { font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; background: none; border: none; color: var(--mist); padding: 12px 20px; cursor: pointer; position: relative; transition: color .2s; }
+.sel-tab::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 0; height: 1px; background: var(--gold); transition: width .3s; }
+.sel-tab:hover { color: var(--cream); }
+.sel-tab.active { color: var(--gold); }
+.sel-tab.active::after { width: 100%; }
+.selector-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; max-height: 460px; overflow-y: auto; padding-right: 8px; }
+.selector-grid::-webkit-scrollbar { width: 3px; }
+.selector-grid::-webkit-scrollbar-thumb { background: var(--gold3); }
+.sel-item { position: relative; cursor: pointer; border: 1px solid rgba(201,169,110,.08); overflow: hidden; transition: border-color .25s; background: var(--ink3); }
+.sel-item:hover { border-color: rgba(201,169,110,.3); }
+.sel-item.selected { border-color: var(--gold); box-shadow: inset 0 0 0 1px rgba(201,169,110,.3); }
+.sel-item-img { height: 140px; overflow: hidden; }
+.sel-item-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.sel-item:hover .sel-item-img img { transform: scale(1.06); }
+.sel-item-info { padding: 10px 11px 12px; }
+.sel-item-name { font-size: 12px; color: var(--cream); font-weight: 400; margin-bottom: 4px; line-height: 1.3; }
+.sel-item-price { font-size: 12px; color: var(--gold); font-weight: 600; }
+.sel-ai-score { position: absolute; top: 7px; right: 7px; background: rgba(13,13,13,.8); font-size: 9px; font-weight: 800; padding: 3px 6px; border: 1px solid rgba(201,169,110,.3); color: var(--gold); backdrop-filter: blur(6px); }
+.sel-check { position: absolute; inset: 0; background: rgba(201,169,110,.1); display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--gold); }
+.ai-picks { background: linear-gradient(135deg, rgba(201,169,110,.06), rgba(201,169,110,.02)); border: 1px solid rgba(201,169,110,.15); padding: 20px 24px; margin-top: 24px; }
+.ai-picks-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.ai-picks-title { font-size: 10px; font-weight: 800; letter-spacing: 2.5px; color: var(--gold); text-transform: uppercase; }
+.ai-picks-grid { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+.ai-pick-item { flex-shrink: 0; width: 110px; cursor: pointer; border: 1px solid rgba(201,169,110,.1); transition: border-color .2s; background: var(--ink3); overflow: hidden; }
+.ai-pick-item:hover { border-color: rgba(201,169,110,.4); }
+.ai-pick-img { height: 110px; overflow: hidden; position: relative; }
+.ai-pick-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.ai-pick-item:hover .ai-pick-img img { transform: scale(1.06); }
+.ai-pick-score { position: absolute; bottom: 5px; right: 5px; background: rgba(0,0,0,.8); font-size: 8px; font-weight: 800; color: var(--gold); padding: 2px 5px; border: 1px solid rgba(201,169,110,.2); }
+.ai-pick-name { font-size: 10px; color: var(--cream2); padding: 7px 8px 8px; line-height: 1.3; }
+.saved-outfits { background: var(--ink3); border: 1px solid rgba(201,169,110,.1); padding: 24px; margin-top: 24px; }
+.saved-outfits-title { font-size: 9px; font-weight: 800; letter-spacing: 2.5px; color: var(--mist); text-transform: uppercase; margin-bottom: 16px; }
+.saved-outfit-card { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(201,169,110,.07); cursor: pointer; }
+.saved-outfit-card:last-child { border-bottom: none; }
+.saved-outfit-card:hover { background: rgba(201,169,110,.03); }
+.saved-thumb { display: flex; gap: 4px; }
+.saved-thumb img, .saved-thumb-empty { width: 44px; height: 44px; object-fit: cover; }
+.saved-thumb-empty { background: var(--ink2); border: 1px solid rgba(201,169,110,.1); }
+.saved-info { flex: 1; }
+.saved-score-badge { font-size: 10px; font-weight: 800; letter-spacing: 1px; padding: 3px 9px; border-radius: 1px; margin-bottom: 4px; display: inline-block; }
+.saved-date { font-size: 10px; color: var(--mist); }
+.saved-load { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; cursor: pointer; background: none; border: none; font-family: var(--sans); }
+.drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 600; opacity: 0; pointer-events: none; transition: opacity .4s; backdrop-filter: blur(4px); }
+.drawer-overlay.open { opacity: 1; pointer-events: all; }
+.cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100vw); background: var(--ink2); z-index: 700; transform: translateX(100%); transition: transform .5s var(--ease); display: flex; flex-direction: column; border-left: 1px solid rgba(201,169,110,.12); }
+.cart-drawer.open { transform: translateX(0); }
+.cart-drawer-header { display: flex; align-items: center; justify-content: space-between; padding: 24px 28px; border-bottom: 1px solid rgba(201,169,110,.1); }
+.cart-drawer-title { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--cream); }
+.cart-count-label { font-size: 11px; color: var(--mist); margin-top: 2px; }
+.cart-drawer-body { flex: 1; overflow-y: auto; padding: 24px 28px; }
+.cart-empty { text-align: center; padding: 60px 20px; color: var(--mist); }
+.cart-empty-icon { font-size: 52px; margin-bottom: 16px; opacity: .4; }
+.cart-empty-text { font-family: var(--serif); font-size: 22px; color: var(--cream2); margin-bottom: 8px; }
+.cart-empty-sub { font-size: 13px; color: var(--mist); }
+.cart-item { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid rgba(201,169,110,.07); }
+.cart-item-img { width: 84px; height: 100px; flex-shrink: 0; overflow: hidden; background: var(--ink3); }
+.cart-item-img img { width: 100%; height: 100%; object-fit: cover; }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-family: var(--serif); font-size: 16px; color: var(--cream); margin-bottom: 4px; line-height: 1.3; }
+.cart-item-meta { font-size: 11px; color: var(--mist); margin-bottom: 12px; text-transform: capitalize; }
+.cart-item-price { font-size: 16px; color: var(--gold2); margin-bottom: 10px; }
+.cart-item-qty { display: flex; align-items: center; gap: 12px; }
+.qty-btn { background: rgba(255,255,255,.05); border: 1px solid rgba(201,169,110,.15); color: var(--cream); width: 28px; height: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all .2s; }
+.qty-btn:hover { background: rgba(201,169,110,.1); border-color: var(--gold); }
+.qty-num { font-size: 14px; font-weight: 600; min-width: 20px; text-align: center; }
+.cart-item-remove { background: none; border: none; color: rgba(154,144,128,.4); cursor: pointer; font-size: 18px; transition: color .2s; align-self: flex-start; padding: 4px; }
+.cart-item-remove:hover { color: var(--danger); }
+.cart-drawer-footer { padding: 20px 28px; border-top: 1px solid rgba(201,169,110,.1); }
+.free-ship-bar { background: rgba(46,125,82,.12); border: 1px solid rgba(46,125,82,.3); padding: 10px 14px; margin-bottom: 16px; font-size: 12px; color: #6fcf97; }
+.free-ship-bar.earned { background: rgba(46,125,82,.2); }
+.ship-progress { height: 2px; background: rgba(255,255,255,.1); margin-top: 8px; border-radius: 1px; }
+.ship-progress-fill { height: 100%; background: var(--gold); border-radius: 1px; transition: width .5s; }
+.cart-subtotal { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.cart-subtotal-label { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--mist); }
+.cart-subtotal-price { font-family: var(--serif); font-size: 28px; color: var(--cream); }
+.checkout-btn-main { width: 100%; padding: 17px; background: var(--gold); color: var(--ink); border: none; font-family: var(--sans); font-size: 11px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; cursor: pointer; transition: background .25s; }
+.checkout-btn-main:hover { background: var(--gold2); }
+.auth-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 1000; opacity: 0; pointer-events: none; transition: opacity .4s; backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; }
+.auth-modal-overlay.open { opacity: 1; pointer-events: all; }
+.auth-modal { background: var(--ink2); border: 1px solid rgba(201,169,110,.15); width: min(480px, 95vw); padding: 48px; position: relative; animation: modalPop .4s var(--ease2); }
+@keyframes modalPop { from{transform:scale(.95) translateY(20px);opacity:0} to{transform:scale(1) translateY(0);opacity:1} }
+.auth-modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; color: var(--mist); font-size: 20px; cursor: pointer; transition: color .2s; }
+.auth-modal-close:hover { color: var(--cream); }
+.auth-modal-logo { font-family: var(--serif); font-size: 24px; color: var(--cream); margin-bottom: 8px; }
+.auth-modal-logo span { color: var(--gold); }
+.auth-modal-title { font-family: var(--serif); font-size: 2rem; color: var(--cream); margin-bottom: 8px; font-weight: 400; }
+.auth-modal-sub { font-size: 13px; color: var(--mist); margin-bottom: 32px; font-weight: 300; }
+.auth-tabs { display: flex; gap: 0; border-bottom: 1px solid rgba(201,169,110,.1); margin-bottom: 28px; }
+.auth-tab { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; background: none; border: none; color: var(--mist); padding: 10px 20px; cursor: pointer; position: relative; transition: color .2s; }
+.auth-tab::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 0; height: 1px; background: var(--gold); transition: width .3s; }
+.auth-tab.active { color: var(--gold); }
+.auth-tab.active::after { width: 100%; }
+.auth-form { display: flex; flex-direction: column; gap: 16px; }
+.auth-field { display: flex; flex-direction: column; gap: 6px; }
+.auth-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mist); }
+.auth-input { background: rgba(255,255,255,.05); border: 1px solid rgba(201,169,110,.15); color: var(--cream); font-family: var(--sans); font-size: 14px; padding: 12px 16px; outline: none; transition: border-color .25s; }
+.auth-input:focus { border-color: var(--gold); }
+.auth-input::placeholder { color: rgba(154,144,128,.5); }
+.auth-submit { background: var(--gold); color: var(--ink); border: none; font-family: var(--sans); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 15px; cursor: pointer; transition: background .25s; margin-top: 8px; }
+.auth-submit:hover { background: var(--gold2); }
+.auth-submit:disabled { opacity: .6; cursor: not-allowed; }
+.auth-error { background: rgba(192,57,43,.1); border: 1px solid rgba(192,57,43,.3); color: #e74c3c; font-size: 12px; padding: 10px 14px; }
+.auth-success { background: rgba(46,125,82,.1); border: 1px solid rgba(46,125,82,.3); color: #6fcf97; font-size: 12px; padding: 10px 14px; }
+.auth-switch { font-size: 12px; color: var(--mist); text-align: center; margin-top: 16px; }
+.auth-switch button { background: none; border: none; color: var(--gold); cursor: pointer; font-family: var(--sans); font-size: 12px; text-decoration: underline; }
+.user-menu-wrap { position: relative; }
+.user-menu { position: absolute; top: calc(100% + 12px); right: 0; background: var(--ink2); border: 1px solid rgba(201,169,110,.15); min-width: 180px; z-index: 600; display: none; }
+.user-menu.open { display: block; }
+.user-menu-item { display: block; width: 100%; padding: 12px 18px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--mist); background: none; border: none; cursor: pointer; text-align: left; transition: all .2s; border-bottom: 1px solid rgba(201,169,110,.07); }
+.user-menu-item:hover { background: rgba(201,169,110,.05); color: var(--gold); }
+.user-menu-item:last-child { border-bottom: none; color: var(--danger); }
+.features-section { padding: 80px 0; background: var(--ink); border-top: 1px solid rgba(201,169,110,.08); }
+.features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 48px; }
+.feature-card { background: var(--ink2); padding: 40px 32px; border: 1px solid rgba(201,169,110,.06); transition: border-color .3s; }
+.feature-card:hover { border-color: rgba(201,169,110,.25); }
+.feature-icon { width: 48px; height: 48px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; font-size: 24px; border: 1px solid rgba(201,169,110,.2); color: var(--gold); }
+.feature-title { font-family: var(--serif); font-size: 22px; color: var(--cream); margin-bottom: 12px; }
+.feature-desc { font-size: 13px; color: var(--mist); line-height: 1.8; font-weight: 300; }
+.newsletter-section { padding: 100px 0; background: linear-gradient(135deg, var(--slate) 0%, var(--ink2) 100%); text-align: center; border-top: 1px solid rgba(201,169,110,.1); position: relative; overflow: hidden; }
+.newsletter-section::before { content: ''; position: absolute; width: 600px; height: 600px; top: -300px; left: 50%; transform: translateX(-50%); background: radial-gradient(circle, rgba(201,169,110,.05), transparent 70%); pointer-events: none; }
+.newsletter-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 20px; }
+.newsletter-title { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--cream); font-weight: 300; margin-bottom: 16px; }
+.newsletter-sub { color: var(--mist); font-size: 15px; margin-bottom: 40px; font-weight: 300; }
+.newsletter-form { display: flex; gap: 0; max-width: 440px; margin: 0 auto; }
+.newsletter-input { flex: 1; background: rgba(255,255,255,.06); border: 1px solid rgba(201,169,110,.2); border-right: none; padding: 15px 20px; color: var(--cream); font-family: var(--sans); font-size: 14px; outline: none; transition: border-color .25s; }
+.newsletter-input::placeholder { color: var(--mist); }
+.newsletter-input:focus { border-color: var(--gold); }
+.newsletter-submit { background: var(--gold); color: var(--ink); border: 1px solid var(--gold); padding: 15px 28px; font-family: var(--sans); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background .25s; }
+.newsletter-submit:hover { background: var(--gold2); }
+.footer { background: #080808; padding: 80px 0 32px; border-top: 1px solid rgba(201,169,110,.08); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+.footer-logo-text { font-family: var(--serif); font-size: 28px; color: var(--cream); }
+.footer-logo-text span { color: var(--gold); }
+.footer-tagline { font-size: 12px; color: var(--mist); margin-top: 4px; margin-bottom: 20px; letter-spacing: 2px; text-transform: uppercase; }
+.footer-about { font-size: 13px; color: var(--mist); line-height: 1.9; max-width: 280px; font-weight: 300; }
+.footer-col-title { font-size: 9px; font-weight: 800; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 20px; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-links a { font-size: 13px; color: var(--mist); text-decoration: none; transition: color .2s; cursor: pointer; }
+.footer-links a:hover { color: var(--cream); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid rgba(201,169,110,.08); font-size: 11px; color: var(--mist); }
+.footer-bottom-links { display: flex; gap: 24px; }
+.footer-bottom-links a { color: var(--mist); text-decoration: none; transition: color .2s; }
+.footer-bottom-links a:hover { color: var(--gold); }
+.toast-container { position: fixed; bottom: 28px; right: 28px; z-index: 9000; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+.toast { background: var(--ink2); color: var(--cream); border: 1px solid rgba(201,169,110,.2); padding: 14px 20px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px; min-width: 260px; max-width: 360px; animation: toastIn .4s var(--ease); box-shadow: 0 8px 32px rgba(0,0,0,.5); }
+.toast-icon { color: var(--gold); font-size: 16px; flex-shrink: 0; }
+@keyframes toastIn { from{opacity:0;transform:translateX(40px)} to{opacity:1;transform:translateX(0)} }
+.toast-out { animation: toastOut .3s var(--ease) forwards; }
+@keyframes toastOut { to{opacity:0;transform:translateX(40px)} }
+@media(max-width:1024px){.builder-layout{grid-template-columns:1fr}.features-grid{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr 1fr;gap:40px}}
+@media(max-width:768px){.container{padding:0 20px}.main-nav{display:none}.hero-stats{flex-wrap:wrap;gap:28px}.features-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.product-grid{grid-template-columns:1fr 1fr;gap:1px}.modal-recs-grid{grid-template-columns:1fr}.newsletter-form{flex-direction:column}.newsletter-input{border-right:1px solid rgba(201,169,110,.2);border-bottom:none}.filter-row{gap:16px}}
+@media(max-width:480px){.product-grid{grid-template-columns:1fr}.header-inner{gap:16px}.search-wrap{display:none}}
+</style>
+</head>
+<body>
+
+<div class="announcement">
+  <span>FREE SHIPPING ON ORDERS $50+</span>
+  <span class="marquee-dot" style="display:inline-block;margin:0 4px"></span>
+  <span>AI-POWERED OUTFIT COORDINATION</span>
+  <span class="marquee-dot" style="display:inline-block;margin:0 4px"></span>
+  <span>32 CURATED PIECES</span>
+</div>
+
+<header class="header" id="header">
+  <div class="container">
+    <div class="header-inner">
+      <a class="logo" href="#" onclick="goToShop();return false;">
+        <div class="logo-text">STYLE<span>SYNC</span></div>
+        <div class="logo-sub">AI Outfit Coordination</div>
+      </a>
+      <nav class="main-nav">
+        <button class="nav-link active" id="nav-shop" onclick="goToShop()">Shop</button>
+        <button class="nav-link" onclick="filterByType('clothing')">Clothing</button>
+        <button class="nav-link" onclick="filterByType('shoes')">Shoes</button>
+        <button class="nav-link" onclick="filterByType('jewelry')">Jewelry</button>
+        <button class="nav-link" id="nav-builder" onclick="goToBuilder()">✦ AI Builder</button>
+      </nav>
+      <div class="header-actions">
+        <div class="search-wrap">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--mist);flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="searchInput" type="text" placeholder="Search styles..." oninput="handleSearch(this.value)">
+        </div>
+        <button class="btn-icon" id="wishlistBtn" onclick="toggleWishlistView()" title="Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <div class="user-menu-wrap" id="userMenuWrap">
+          <button class="auth-btn" id="authBtn" onclick="handleAuthBtn()">Sign In</button>
+          <div class="user-menu" id="userMenu">
+            <button class="user-menu-item" onclick="window.location.href='/StyleSync/admin.html'" style="color:var(--gold)">⚙ Admin Panel</button>
+            <button class="user-menu-item" onclick="window.location.href='/StyleSync/orders.html'">My Orders</button>
+            <button class="user-menu-item" onclick="logout()">Sign Out</button>
+          </div>
+        </div>
+        <button class="cart-btn" id="cartBtn" onclick="openCart()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SHOP VIEW -->
+<div id="shopView">
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-bg-img"></div>
+      <div class="hero-grid-lines"></div>
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow reveal">AI-Powered Style Intelligence</div>
+        <h1 class="hero-title reveal reveal-delay-1">
+          <span>Dress</span><em>with</em><strong>Intelligence.</strong>
+        </h1>
+        <p class="hero-desc reveal reveal-delay-2">Our AI analyzes color theory, occasion, and global style trends to curate perfect outfit combinations — uniquely tailored to you.</p>
+        <div class="hero-actions reveal reveal-delay-3">
+          <button class="btn btn-primary" onclick="scrollToProducts()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9V3z"/></svg>
+            Shop Collection
+          </button>
+          <button class="btn btn-outline" onclick="goToBuilder()">✦ Try AI Builder</button>
+        </div>
+        <div class="hero-stats reveal reveal-delay-4">
+          <div><div class="stat-num">32+</div><div class="stat-label">Curated Pieces</div></div>
+          <div><div class="stat-num">11</div><div class="stat-label">Color Filters</div></div>
+          <div><div class="stat-num">6</div><div class="stat-label">Occasions</div></div>
+          <div><div class="stat-num">AI</div><div class="stat-label">Style Scoring</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-section"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <section class="filter-section">
+    <div class="container">
+      <div class="filter-row">
+        <div class="filter-group">
+          <span class="filter-label">Color</span>
+          <div id="colorSwatches"></div>
+        </div>
+        <div class="filter-divider"></div>
+        <div class="filter-group">
+          <span class="filter-label">Occasion</span>
+          <div id="occasionPills"></div>
+        </div>
+        <button class="filter-clear" id="clearFiltersBtn" onclick="clearAllFilters()" style="display:none">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          Clear Filters
+        </button>
+      </div>
+      <div class="ai-bar" id="aiBar" style="display:none">
+        <span class="ai-bar-icon">✦</span>
+        <span id="aiBarText"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="products-section" id="productsSection">
+    <div class="container">
+      <div class="cat-tabs">
+        <button class="cat-tab active" data-type="all" onclick="filterByType('all')">All <span class="count" id="count-all"></span></button>
+        <button class="cat-tab" data-type="clothing" onclick="filterByType('clothing')">Clothing <span class="count" id="count-clothing"></span></button>
+        <button class="cat-tab" data-type="shoes" onclick="filterByType('shoes')">Shoes <span class="count" id="count-shoes"></span></button>
+        <button class="cat-tab" data-type="jewelry" onclick="filterByType('jewelry')">Jewelry <span class="count" id="count-jewelry"></span></button>
+        <div class="results-count"><strong id="resultsNum">0</strong> items</div>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">How It Works</div>
+          <div class="section-title">Intelligence, Woven In.</div>
+        </div>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card"><div class="feature-icon">◈</div><div class="feature-title">Color Harmony AI</div><div class="feature-desc">Advanced color theory algorithms analyze complementary, analogous, and triadic relationships to surface the most harmonious combinations.</div></div>
+        <div class="feature-card"><div class="feature-icon">✦</div><div class="feature-title">Occasion Matching</div><div class="feature-desc">Whether it's a black-tie gala or a casual beach day, our AI understands context and curates accordingly — every piece earns its place.</div></div>
+        <div class="feature-card"><div class="feature-icon">◉</div><div class="feature-title">Style Scoring</div><div class="feature-desc">Every outfit combination receives a precision score. Understand exactly why certain pieces work together and how to elevate your look.</div></div>
+        <div class="feature-card"><div class="feature-icon">⊕</div><div class="feature-title">Adaptive Learning</div><div class="feature-desc">The more you explore, the smarter it becomes. StyleSync learns your aesthetic fingerprint and continuously refines its recommendations.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-eyebrow">Stay in Style</div>
+      <h2 class="newsletter-title">The Edit, Delivered Weekly.</h2>
+      <p class="newsletter-sub">Curated drops, AI style insights, and exclusive early access.</p>
+      <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+        <input class="newsletter-input" type="email" placeholder="Your email address" required>
+        <button type="submit" class="newsletter-submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- BUILDER VIEW -->
+<div id="builderView" style="display:none">
+  <section class="builder-section" style="padding-top:60px;min-height:100vh">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Smart Outfit Creation</div>
+          <div class="section-title">AI Outfit Builder</div>
+        </div>
+        <button class="btn btn-ghost" onclick="goToShop()">← Back to Shop</button>
+      </div>
+      <div class="builder-layout">
+        <div>
+          <div class="builder-preview">
+            <div class="builder-preview-title">Outfit Preview</div>
+            <div class="outfit-slots" id="outfitSlots"></div>
+            <div id="scoreDisplay"></div>
+            <div class="builder-actions">
+              <button class="btn btn-outline" onclick="saveOutfit()">Save Outfit</button>
+              <button class="btn btn-primary" onclick="addOutfitToCart()">Add All to Cart</button>
+            </div>
+          </div>
+          <div class="ai-picks" id="aiPicksSection" style="display:none">
+            <div class="ai-picks-header"><span class="ai-picks-title">✦ AI Perfect Matches</span></div>
+            <div class="ai-picks-grid" id="aiPicksGrid"></div>
+          </div>
+          <div class="saved-outfits" id="savedOutfitsSection" style="display:none">
+            <div class="saved-outfits-title">Saved Outfits</div>
+            <div id="savedOutfitsList"></div>
+          </div>
+        </div>
+
+        <div class="builder-selector">
+
+          <!-- ── GENDER SELECTOR (NEW) ─────────────────── -->
+          <div class="gender-selector">
+            <span class="gender-label">Styling For</span>
+            <button class="gender-btn active" data-gender="female" onclick="setBuilderGender('female')">♀ Women</button>
+            <button class="gender-btn" data-gender="male" onclick="setBuilderGender('male')">♂ Men</button>
+            <button class="gender-btn" data-gender="unisex" onclick="setBuilderGender('unisex')">◈ Unisex Only</button>
+          </div>
+
+          <div class="selector-tabs">
+            <button class="sel-tab active" data-btype="clothing" onclick="switchBuilderTab('clothing')">👗 Clothing</button>
+            <button class="sel-tab" data-btype="shoes" onclick="switchBuilderTab('shoes')">👟 Shoes</button>
+            <button class="sel-tab" data-btype="jewelry" onclick="switchBuilderTab('jewelry')">💎 Jewelry</button>
+          </div>
+          <div class="selector-grid" id="selectorGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+<div class="modal" id="productModal">
+  <div class="modal-header">
+    <span class="modal-title">Product Details</span>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+  </div>
+  <div class="modal-body" id="modalBody"></div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-header">
+    <div>
+      <div class="cart-drawer-title">Shopping Bag</div>
+      <div class="cart-count-label" id="cartCountLabel">0 items</div>
+    </div>
+    <button class="btn-icon" onclick="closeCart()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="cart-drawer-body" id="cartBody"></div>
+  <div class="cart-drawer-footer" id="cartFooter"></div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="auth-modal-overlay" id="authModalOverlay" onclick="handleAuthOverlayClick(event)">
+  <div class="auth-modal">
+    <button class="auth-modal-close" onclick="closeAuthModal()">✕</button>
+    <div class="auth-modal-logo">STYLE<span>SYNC</span></div>
+    <h2 class="auth-modal-title" id="authModalTitle">Welcome Back</h2>
+    <p class="auth-modal-sub">Sign in to save your cart, wishlist and orders.</p>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab" onclick="switchAuthTab('login')">Sign In</button>
+      <button class="auth-tab" id="registerTab" onclick="switchAuthTab('register')">Create Account</button>
+    </div>
+    <div id="authMessage"></div>
+    <div id="loginForm" class="auth-form">
+      <div class="auth-field">
+        <label class="auth-label">Email Address</label>
+        <input class="auth-input" type="email" id="loginEmail" placeholder="your@email.com">
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Password</label>
+        <input class="auth-input" type="password" id="loginPassword" placeholder="Your password">
+      </div>
+      <button class="auth-submit" onclick="doLogin()">Sign In</button>
+    </div>
+    <div id="registerForm" class="auth-form" style="display:none">
+      <div class="auth-field">
+        <label class="auth-label">Full Name</label>
+        <input class="auth-input" type="text" id="regName" placeholder="Your name">
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Email Address</label>
+        <input class="auth-input" type="email" id="regEmail" placeholder="your@email.com">
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Password</label>
+        <input class="auth-input" type="password" id="regPassword" placeholder="Min 6 characters">
+      </div>
+      <button class="auth-submit" onclick="doRegister()">Create Account</button>
+    </div>
+    <div class="auth-switch" id="authSwitch">
+      Don't have an account? <button onclick="switchAuthTab('register')">Create one</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-text">STYLE<span>SYNC</span></div>
+        <div class="footer-tagline">AI Outfit Coordination</div>
+        <p class="footer-about">An AI-powered smart outfit coordination platform helping you build perfect looks through machine learning, color theory, and style intelligence.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Collection</div>
+        <ul class="footer-links">
+          <li><a onclick="filterByType('clothing')">Clothing</a></li>
+          <li><a onclick="filterByType('shoes')">Shoes</a></li>
+          <li><a onclick="filterByType('jewelry')">Jewelry</a></li>
+          <li><a onclick="goToBuilder()">AI Outfit Builder</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Occasions</div>
+        <ul class="footer-links">
+          <li><a onclick="filterByOccasion('casual')">Casual</a></li>
+          <li><a onclick="filterByOccasion('formal')">Formal</a></li>
+          <li><a onclick="filterByOccasion('party')">Party</a></li>
+          <li><a onclick="filterByOccasion('work')">Work</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Style Blog</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 StyleSync AI. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Returns</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── AI API URL — points to your real backend ─────────────
+const API_BASE = 'http://localhost/stylesync/api';
+
+// ─── DATA ─────────────────────────────────────────────────
+let PRODUCTS = [];
+
+const SWATCHES = [
+  {name:"red",hex:"#EF4444"},{name:"blue",hex:"#3B82F6"},
+  {name:"black",hex:"#1a1a1a"},{name:"white",hex:"#F5F5F5",border:true},
+  {name:"green",hex:"#22C55E"},{name:"pink",hex:"#EC4899"},
+  {name:"beige",hex:"#E8D5B7"},{name:"navy",hex:"#1E3A5F"},
+  {name:"brown",hex:"#92400E"},{name:"gold",hex:"#D4A853"},
+  {name:"silver",hex:"#9CA3AF"},
+];
+
+const OCCASIONS = ["casual","formal","party","work","date","beach"];
+
+const HARMONY = {
+  black:["white","gold","silver","red","beige","navy"],
+  white:["black","navy","gold","silver","blue","beige"],
+  red:["black","white","gold","beige","navy"],
+  blue:["white","silver","navy","beige","black"],
+  navy:["white","gold","beige","silver","black","blue"],
+  beige:["navy","brown","gold","white","black","green"],
+  pink:["white","silver","gold","beige","navy"],
+  green:["beige","brown","white","gold","navy"],
+  brown:["beige","gold","white","green","navy"],
+  gold:["black","white","navy","beige","brown","red"],
+  silver:["black","white","navy","blue","pink"],
+};
+
+const STYLE_TIPS = {
+  black:"Black is the ultimate canvas. Gold or pearl jewelry adds warmth; silver adds edge.",
+  white:"White craves contrast. Try bold accessories in navy, gold, or black.",
+  red:"Red is bold by nature — let it lead. Keep accessories minimal. Gold jewelry, not silver.",
+  navy:"Navy exudes quiet luxury. Gold accents feel aristocratic. White accessories create a clean edge.",
+  beige:"Beige is the chameleon of neutrals. Add gold for warmth or contrast with navy.",
+  blue:"Blue pairs beautifully with white and silver.",
+  pink:"Pink is feminine — lean in with silver jewelry and white footwear.",
+  green:"Green works with brown and gold for earthy palette.",
+  gold:"Gold is a statement — give it room. Navy and black form the ideal backdrop.",
+  silver:"Silver is cooler and versatile. Pairs naturally with navy, black, and icy whites.",
+  brown:"Brown pairs with beige, ivory, and gold for a refined earth-tone palette.",
+};
+
+// ── FEMALE-ONLY KEYWORDS: used for gender filtering ───────
+const FEMALE_KEYWORDS = ['dress','blouse','heels','earring','bracelet','skirt','pump','sandal heel'];
+const MALE_KEYWORDS   = ['blazer','cargo','loafer','boots','button-up','suit'];
+
+function getProductGender(p) {
+  // Use gender field from DB if available
+  if (p.gender) return p.gender;
+  // Fallback: infer from name keywords
+  const name = (p.name || '').toLowerCase();
+  if (FEMALE_KEYWORDS.some(k => name.includes(k))) return 'female';
+  if (MALE_KEYWORDS.some(k => name.includes(k))) return 'male';
+  return 'unisex';
+}
+
+// ─── STATE ────────────────────────────────────────────────
+let state = {
+  view: 'shop',
+  typeFilter: 'all',
+  colorFilter: null,
+  occFilter: null,
+  search: '',
+  cart: JSON.parse(localStorage.getItem('ss_cart') || '[]'),
+  wishlist: JSON.parse(localStorage.getItem('ss_wishlist') || '[]'),
+  outfit: {clothing:null, shoes:null, jewelry:null},
+  savedOutfits: JSON.parse(localStorage.getItem('ss_outfits') || '[]'),
+  builderTab: 'clothing',
+  builderGender: 'female',  // NEW: gender filter for outfit builder
+  cartOpen: false,
+  user: JSON.parse(localStorage.getItem('ss_user') || 'null'),
+  token: localStorage.getItem('ss_token') || null,
+};
+
+function saveCart()    { localStorage.setItem('ss_cart',    JSON.stringify(state.cart)); }
+function saveWishlist(){ localStorage.setItem('ss_wishlist', JSON.stringify(state.wishlist)); }
+function saveOutfits() { localStorage.setItem('ss_outfits', JSON.stringify(state.savedOutfits)); }
+
+// ─── LOAD PRODUCTS FROM API ───────────────────────────────
+async function loadProductsFromAPI() {
+  try {
+    const res = await fetch('/StyleSync/api/products.php?limit=100');
+    const data = await res.json();
+    if (data.data && data.data.products) {
+      PRODUCTS = data.data.products.map(p => ({
+        ...p,
+        id: parseInt(p.id),
+        price: parseFloat(p.price),
+        occasions: p.occasions ? p.occasions.split(',').map(o => o.trim()) : [],
+        pop: parseInt(p.popularity) || 80,
+        img: p.image,
+        desc: p.description,
+      }));
+    } else {
+      PRODUCTS = [];
+    }
+  } catch (err) {
+    console.error('API error:', err);
+    PRODUCTS = [];
+  }
+  renderProducts();
+  renderSwatches();
+  renderOccasionPills();
+  updateCatTabs();
+}
+
+// ─── AI SCORING ───────────────────────────────────────────
+function aiScore(base, match) {
+  let s = 55;
+  const h = HARMONY[base.color] || [];
+  if (h.includes(match.color)) s += 28;
+  else if (match.color === base.color) s += 12;
+  const occ = match.occasions.filter(o => base.occasions.includes(o)).length;
+  s += occ * 9;
+  s += Math.floor((match.pop || 80) / 14);
+  if (match.style === base.style) s += 8;
+  return Math.min(s, 99);
+}
+
+function calcOutfitScore() {
+  const {clothing, shoes, jewelry} = state.outfit;
+  let s = 65;
+  if (clothing && shoes) {
+    const h = HARMONY[clothing.color] || [];
+    if (h.includes(shoes.color)) s += 15;
+    else if (shoes.color === clothing.color) s += 5;
+    if (clothing.occasions.some(o => shoes.occasions.includes(o))) s += 8;
+  }
+  if (clothing && jewelry) {
+    const h = HARMONY[clothing.color] || [];
+    if (h.includes(jewelry.color)) s += 10;
+    if (clothing.occasions.some(o => jewelry.occasions.includes(o))) s += 5;
+  }
+  if (clothing && shoes && jewelry) s += 8;
+  return Math.min(s, 100);
+}
+
+// ─── FILTERING ────────────────────────────────────────────
+function getFiltered() {
+  return PRODUCTS.filter(p => {
+    if (state.typeFilter !== 'all' && p.type !== state.typeFilter) return false;
+    if (state.colorFilter && p.color !== state.colorFilter) return false;
+    if (state.occFilter && !p.occasions.includes(state.occFilter)) return false;
+    if (state.search) {
+      const q = state.search.toLowerCase();
+      if (!p.name.toLowerCase().includes(q) && !(p.color||'').includes(q) &&
+          !(p.type||'').includes(q) && !p.occasions.some(o => o.includes(q))) return false;
+    }
+    return true;
+  });
+}
+
+// ─── RENDER PRODUCTS ─────────────────────────────────────
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  const filtered = getFiltered();
+  const resultNum = document.getElementById('resultsNum');
+  if (resultNum) resultNum.textContent = filtered.length;
+
+  ['all','clothing','shoes','jewelry'].forEach(t => {
+    const el = document.getElementById('count-' + t);
+    if (el) {
+      const n = t === 'all' ? PRODUCTS.length : PRODUCTS.filter(p => p.type === t).length;
+      el.textContent = '(' + n + ')';
+    }
+  });
+
+  if (!grid) return;
+
+  if (PRODUCTS.length === 0) {
+    grid.innerHTML = `<div class="empty-state"><h3>Loading collection...</h3><p>Fetching products from database.</p></div>`;
+    return;
+  }
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-state"><h3>No pieces found</h3><p>Refine your filters to discover more.</p><button class="btn btn-outline" onclick="clearAllFilters()">Clear All Filters</button></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(p => {
+    const swatch = SWATCHES.find(s => s.name === p.color);
+    const isWished = state.wishlist.includes(p.id);
+    const badgeClass = p.badge === 'Trending' || p.badge === 'Hot' ? 'hot' : p.badge === 'New' ? 'new' : '';
+    return `
+    <div class="product-card" id="pcard-${p.id}">
+      <div class="product-card-img" onclick="openModal(${p.id})">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        ${p.badge ? `<span class="product-badge ${badgeClass}">${p.badge}</span>` : ''}
+        <div class="product-card-overlay">
+          <div class="quick-actions">
+            <button class="quick-btn quick-btn-cart" onclick="event.stopPropagation();addToCart(${p.id})">+ Add to Bag</button>
+            <button class="quick-btn quick-btn-view" onclick="event.stopPropagation();openModal(${p.id})">View</button>
+          </div>
+        </div>
+        <button class="wish-btn ${isWished ? 'active' : ''}" onclick="event.stopPropagation();toggleWishlist(${p.id})">
+          ${isWished ? '♥' : '♡'}
+        </button>
+        ${swatch ? `<div class="color-pip" style="background:${swatch.hex}"></div>` : ''}
+      </div>
+      <div class="product-card-info">
+        <div class="product-cat">${p.type}</div>
+        <div class="product-name" onclick="openModal(${p.id})">${p.name}</div>
+        <div class="product-occasions">
+          ${p.occasions.slice(0,2).map(o => `<span class="product-occ-tag">${o}</span>`).join('')}
+        </div>
+        <div class="product-price">$${parseFloat(p.price).toFixed(2)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ─── FILTER CONTROLS ─────────────────────────────────────
+function renderSwatches() {
+  const wrap = document.getElementById('colorSwatches');
+  if (!wrap) return;
+  wrap.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap';
+  wrap.innerHTML = SWATCHES.map(s => `
+    <button class="color-swatch ${state.colorFilter === s.name ? 'active' : ''}"
+      style="background:${s.hex};${s.border ? 'border-color:rgba(201,169,110,.3)' : ''}"
+      onclick="setColorFilter('${s.name}')" title="${s.name}"></button>
+  `).join('');
+}
+
+function renderOccasionPills() {
+  const wrap = document.getElementById('occasionPills');
+  if (!wrap) return;
+  wrap.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
+  wrap.innerHTML = OCCASIONS.map(o => `
+    <button class="occ-pill ${state.occFilter === o ? 'active' : ''}" onclick="setOccFilter('${o}')">
+      ${o.charAt(0).toUpperCase()+o.slice(1)}
+    </button>
+  `).join('');
+}
+
+function updateClearBtn() {
+  const btn = document.getElementById('clearFiltersBtn');
+  if (btn) btn.style.display = (state.colorFilter || state.occFilter || state.search) ? 'flex' : 'none';
+}
+
+function updateAIBar() {
+  const bar = document.getElementById('aiBar');
+  const txt = document.getElementById('aiBarText');
+  if (!bar || !txt) return;
+  if (state.colorFilter || state.occFilter) {
+    let msg = '';
+    if (state.colorFilter) {
+      const harmonics = (HARMONY[state.colorFilter] || []).slice(0,3).join(', ');
+      msg = `<strong>Color Intelligence:</strong> ${state.colorFilter.toUpperCase()} pairs beautifully with ${harmonics}.`;
+    }
+    if (state.occFilter) {
+      const tips = {casual:'Prioritize comfort and versatility.',formal:'Elevate with refined accessories.',party:'Embrace boldness — make an entrance.',work:'Cultivate authority without sacrificing personality.',date:'Balance confidence with approachability.',beach:'Lightness, ease, and natural movement.'};
+      msg += (msg ? ' &nbsp;·&nbsp; ' : '') + `<strong>${state.occFilter.charAt(0).toUpperCase()+state.occFilter.slice(1)}:</strong> ${tips[state.occFilter]}`;
+    }
+    txt.innerHTML = msg;
+    bar.style.display = 'flex';
+  } else {
+    bar.style.display = 'none';
+  }
+}
+
+function updateCatTabs() {
+  document.querySelectorAll('.cat-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.type === state.typeFilter));
+}
+
+function setColorFilter(color) {
+  state.colorFilter = state.colorFilter === color ? null : color;
+  renderSwatches(); renderProducts(); updateClearBtn(); updateAIBar();
+}
+function setOccFilter(occ) {
+  state.occFilter = state.occFilter === occ ? null : occ;
+  renderOccasionPills(); renderProducts(); updateClearBtn(); updateAIBar();
+}
+function filterByType(type) {
+  state.typeFilter = type; state.view = 'shop';
+  showShop(); updateCatTabs(); renderProducts(); scrollToProducts();
+}
+function filterByOccasion(occ) {
+  state.occFilter = occ; state.view = 'shop'; showShop();
+  renderOccasionPills(); renderProducts(); updateClearBtn(); updateAIBar(); scrollToProducts();
+}
+function clearAllFilters() {
+  state.colorFilter = null; state.occFilter = null; state.search = ''; state.typeFilter = 'all';
+  const si = document.getElementById('searchInput');
+  if (si) si.value = '';
+  renderSwatches(); renderOccasionPills(); renderProducts();
+  updateClearBtn(); updateAIBar(); updateCatTabs();
+}
+function handleSearch(val) { state.search = val; renderProducts(); updateClearBtn(); }
+
+// ─── MODAL ────────────────────────────────────────────────
+function openModal(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  const swatch = SWATCHES.find(s => s.name === p.color);
+  const harmony = (HARMONY[p.color] || []).slice(0,5);
+  const shoesRecs    = PRODUCTS.filter(x=>x.type==='shoes').map(x=>({...x,sc:aiScore(p,x)})).sort((a,b)=>b.sc-a.sc).slice(0,4);
+  const jewelryRecs  = PRODUCTS.filter(x=>x.type==='jewelry').map(x=>({...x,sc:aiScore(p,x)})).sort((a,b)=>b.sc-a.sc).slice(0,4);
+  const clothingRecs = PRODUCTS.filter(x=>x.type==='clothing'&&x.id!==p.id).map(x=>({...x,sc:aiScore(p,x)})).sort((a,b)=>b.sc-a.sc).slice(0,4);
+
+  let recs1,recs2,t1,t2;
+  if (p.type==='clothing'){recs1=shoesRecs;recs2=jewelryRecs;t1='Matched Shoes';t2='Matched Jewelry';}
+  else if (p.type==='shoes'){recs1=clothingRecs;recs2=jewelryRecs;t1='Matched Clothing';t2='Matched Jewelry';}
+  else{recs1=clothingRecs;recs2=shoesRecs;t1='Matched Clothing';t2='Matched Shoes';}
+
+  document.getElementById('modalBody').innerHTML = `
+    <img class="modal-img" src="${p.img}" alt="${p.name}">
+    <div class="modal-cat">${p.type}</div>
+    <div class="modal-name">${p.name}</div>
+    <div class="modal-price">$${parseFloat(p.price).toFixed(2)}</div>
+    <div class="modal-desc">${p.desc||p.description||''}</div>
+    <div class="modal-meta">
+      <div class="modal-meta-row">
+        <span class="modal-meta-label">Color</span>
+        <span class="modal-meta-val" style="display:flex;align-items:center;gap:8px">
+          ${swatch?`<span style="width:14px;height:14px;border-radius:50%;background:${swatch.hex};display:inline-block;border:1px solid rgba(201,169,110,.2)"></span>`:''}
+          ${(p.color||'').charAt(0).toUpperCase()+(p.color||'').slice(1)}
+        </span>
+      </div>
+      <div class="modal-meta-row">
+        <span class="modal-meta-label">Occasions</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${p.occasions.map(o=>`<span class="modal-occ-tag">${o}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="modal-ai-tip">
+      <div class="modal-ai-tip-label"><span>✦</span> AI Styling Intelligence</div>
+      <div class="modal-ai-tip-text">${STYLE_TIPS[p.color]||'This piece integrates effortlessly into a refined wardrobe.'}</div>
+      <div class="modal-harmony-row">
+        ${harmony.map(c=>{const sw=SWATCHES.find(s=>s.name===c);return sw?`<span class="harmony-chip"><span class="harmony-dot" style="background:${sw.hex}"></span>${c}</span>`:''}).join('')}
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="addToCart(${p.id});closeModal()">Add to Bag — $${parseFloat(p.price).toFixed(2)}</button>
+      <button class="btn btn-outline" onclick="setState_outfit('${p.type}',${p.id});goToBuilder()">✦ Style It</button>
+    </div>
+    <div class="modal-recs-title">✦ ${t1}</div>
+    <div class="modal-recs-grid">
+      ${recs1.map(item=>`<div class="rec-card" onclick="openModal(${item.id})"><div class="rec-card-img"><img src="${item.img}" alt="${item.name}" loading="lazy"><div class="rec-score">${item.sc}% MATCH</div></div><div class="rec-card-info"><div class="rec-card-name">${item.name}</div><div class="rec-card-price">$${parseFloat(item.price).toFixed(2)}</div></div></div>`).join('')}
+    </div>
+    <div class="modal-recs-title" style="margin-top:28px">✦ ${t2}</div>
+    <div class="modal-recs-grid">
+      ${recs2.map(item=>`<div class="rec-card" onclick="openModal(${item.id})"><div class="rec-card-img"><img src="${item.img}" alt="${item.name}" loading="lazy"><div class="rec-score">${item.sc}% MATCH</div></div><div class="rec-card-info"><div class="rec-card-name">${item.name}</div><div class="rec-card-price">$${parseFloat(item.price).toFixed(2)}</div></div></div>`).join('')}
+    </div>`;
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('productModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.getElementById('productModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function setState_outfit(type,id){const p=PRODUCTS.find(x=>x.id===id);if(p)state.outfit[type]=p;}
+
+// ─── CART ─────────────────────────────────────────────────
+function addToCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  const ex = state.cart.find(i => i.id === id);
+  if (ex) { ex.qty += 1; } else { state.cart.push({...p, qty:1}); }
+  saveCart(); updateCartUI();
+  showToast(`${p.name} added to bag`);
+}
+function removeFromCart(id) { state.cart = state.cart.filter(i=>i.id!==id); saveCart(); updateCartUI(); }
+function updateQty(id,delta) {
+  const item = state.cart.find(i=>i.id===id);
+  if (item) { item.qty=Math.max(0,item.qty+delta); if(item.qty===0) state.cart=state.cart.filter(i=>i.id!==id); }
+  saveCart(); updateCartUI();
+}
+function openCart() { state.cartOpen=true; updateCartUI(); }
+function closeCart() { state.cartOpen=false; updateCartUI(); }
+
+function updateCartUI() {
+  const count = state.cart.reduce((s,i)=>s+i.qty,0);
+  const total = state.cart.reduce((s,i)=>s+(parseFloat(i.price)*i.qty),0);
+  const badge = document.getElementById('cartBadge');
+  if (badge){badge.textContent=count;badge.style.display=count>0?'flex':'none';}
+  const countLabel = document.getElementById('cartCountLabel');
+  if (countLabel) countLabel.textContent=`${count} item${count!==1?'s':''}`;
+  const overlay=document.getElementById('drawerOverlay');
+  const drawer=document.getElementById('cartDrawer');
+  if(overlay&&drawer){
+    overlay.classList.toggle('open',state.cartOpen);
+    drawer.classList.toggle('open',state.cartOpen);
+    if(state.cartOpen) document.body.style.overflow='hidden';
+    else document.body.style.overflow='';
+  }
+  const body=document.getElementById('cartBody');
+  if(!body) return;
+  if(state.cart.length===0){
+    body.innerHTML=`<div class="cart-empty"><div class="cart-empty-icon">◽</div><div class="cart-empty-text">Your bag is empty</div><div class="cart-empty-sub">Explore the collection</div></div>`;
+  } else {
+    body.innerHTML=state.cart.map(item=>`
+      <div class="cart-item">
+        <div class="cart-item-img"><img src="${item.img||item.image}" alt="${item.name}"></div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-meta">${item.type} · ${item.color}</div>
+          <div class="cart-item-price">$${(parseFloat(item.price)*item.qty).toFixed(2)}</div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="updateQty(${item.id},-1)">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="updateQty(${item.id},1)">+</button>
+          </div>
+        </div>
+        <button class="cart-item-remove" onclick="removeFromCart(${item.id})">✕</button>
+      </div>`).join('');
+  }
+  const footer=document.getElementById('cartFooter');
+  if(!footer) return;
+  if(state.cart.length===0){footer.innerHTML='';return;}
+  const freeShipLeft=Math.max(0,50-total);
+  const pct=Math.min(total/50*100,100);
+  footer.innerHTML=`
+    <div class="free-ship-bar ${total>=50?'earned':''}">
+      ${total>=50?'✦ Free shipping unlocked!':`$${freeShipLeft.toFixed(2)} away from free shipping`}
+      <div class="ship-progress"><div class="ship-progress-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div class="cart-subtotal">
+      <span class="cart-subtotal-label">Subtotal</span>
+      <span class="cart-subtotal-price">$${total.toFixed(2)}</span>
+    </div>
+    <button class="checkout-btn-main" onclick="checkout()">Proceed to Checkout</button>`;
+}
+
+function checkout() {
+  if (!state.user) { closeCart(); openAuthModal(); showToast('Please sign in first'); return; }
+  if (state.cart.length===0) return;
+  closeCart();
+  window.location.href = '/StyleSync/checkout.html';
+}
+
+// ─── WISHLIST ─────────────────────────────────────────────
+function toggleWishlist(id) {
+  if(state.wishlist.includes(id)){state.wishlist=state.wishlist.filter(x=>x!==id);}
+  else{state.wishlist.push(id);const p=PRODUCTS.find(x=>x.id===id);if(p)showToast(`${p.name} added to wishlist`);}
+  saveWishlist();renderProducts();
+}
+function toggleWishlistView(){showToast('Wishlist: '+state.wishlist.length+' items saved.');}
+
+// ─── AUTH MODAL ───────────────────────────────────────────
+function openAuthModal(){document.getElementById('authModalOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeAuthModal(){document.getElementById('authModalOverlay').classList.remove('open');document.body.style.overflow='';document.getElementById('authMessage').innerHTML='';}
+function handleAuthOverlayClick(e){if(e.target===document.getElementById('authModalOverlay'))closeAuthModal();}
+function switchAuthTab(tab){
+  document.getElementById('loginForm').style.display=tab==='login'?'flex':'none';
+  document.getElementById('registerForm').style.display=tab==='register'?'flex':'none';
+  document.getElementById('loginTab').classList.toggle('active',tab==='login');
+  document.getElementById('registerTab').classList.toggle('active',tab==='register');
+  document.getElementById('authSwitch').innerHTML=tab==='login'
+    ?`Don't have an account? <button onclick="switchAuthTab('register')">Create one</button>`
+    :`Already have an account? <button onclick="switchAuthTab('login')">Sign in</button>`;
+  document.getElementById('authMessage').innerHTML='';
+}
+async function doLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const password=document.getElementById('loginPassword').value;
+  const msgEl=document.getElementById('authMessage');
+  if(!email||!password){msgEl.innerHTML='<div class="auth-error">Please fill in all fields.</div>';return;}
+  try{
+    const res=await fetch('/StyleSync/api/auth.php?action=login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+    const data=await res.json();
+    if(data.success){state.user=data.data.user;state.token=data.data.token;localStorage.setItem('ss_user',JSON.stringify(state.user));localStorage.setItem('ss_token',state.token);updateAuthUI();closeAuthModal();showToast(`Welcome back, ${state.user.name}!`);}
+    else{msgEl.innerHTML=`<div class="auth-error">${data.message||'Login failed.'}</div>`;}
+  }catch(err){msgEl.innerHTML='<div class="auth-error">Connection error. Please try again.</div>';}
+}
+async function doRegister(){
+  const name=document.getElementById('regName').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  const password=document.getElementById('regPassword').value;
+  const msgEl=document.getElementById('authMessage');
+  if(!name||!email||!password){msgEl.innerHTML='<div class="auth-error">Please fill in all fields.</div>';return;}
+  try{
+    const res=await fetch('/StyleSync/api/auth.php?action=register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,password})});
+    const data=await res.json();
+    if(data.success){state.user=data.data.user;state.token=data.data.token;localStorage.setItem('ss_user',JSON.stringify(state.user));localStorage.setItem('ss_token',state.token);updateAuthUI();closeAuthModal();showToast(`Welcome to StyleSync, ${state.user.name}!`);}
+    else{msgEl.innerHTML=`<div class="auth-error">${data.message||'Registration failed.'}</div>`;}
+  }catch(err){msgEl.innerHTML='<div class="auth-error">Connection error. Please try again.</div>';}
+}
+function logout(){state.user=null;state.token=null;localStorage.removeItem('ss_user');localStorage.removeItem('ss_token');updateAuthUI();closeUserMenu();showToast('Signed out successfully.');}
+function updateAuthUI(){
+  const btn=document.getElementById('authBtn');
+  if(!btn) return;
+  if(state.user){btn.textContent=state.user.name.split(' ')[0];btn.classList.add('logged-in');}
+  else{btn.textContent='Sign In';btn.classList.remove('logged-in');}
+}
+function handleAuthBtn(){if(state.user){document.getElementById('userMenu').classList.toggle('open');}else{openAuthModal();}}
+function closeUserMenu(){document.getElementById('userMenu').classList.remove('open');}
+
+// ─── GENDER SELECTOR (NEW) ────────────────────────────────
+function setBuilderGender(gender) {
+  state.builderGender = gender;
+  // Update button active states
+  document.querySelectorAll('.gender-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.gender === gender);
+  });
+  // If current outfit has items of wrong gender, clear them
+  ['clothing','shoes','jewelry'].forEach(type => {
+    if (state.outfit[type]) {
+      const g = getProductGender(state.outfit[type]);
+      const shouldClear =
+        (gender === 'male'   && g === 'female') ||
+        (gender === 'female' && g === 'male')   ||
+        (gender === 'unisex' && g !== 'unisex');
+      if (shouldClear) state.outfit[type] = null;
+    }
+  });
+  renderOutfitSlots();
+  renderScoreDisplay();
+  renderSelectorGrid();
+  renderAIPicks();
+  showToast(`Showing ${gender === 'unisex' ? 'unisex' : gender === 'male' ? "men's" : "women's"} styles`);
+}
+
+// ─── BUILDER ──────────────────────────────────────────────
+function goToBuilder(){
+  state.view='builder';
+  document.getElementById('shopView').style.display='none';
+  document.getElementById('builderView').style.display='block';
+  document.getElementById('nav-shop').classList.remove('active');
+  document.getElementById('nav-builder').classList.add('active');
+  renderBuilderView();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goToShop(){
+  state.view='shop';
+  document.getElementById('builderView').style.display='none';
+  document.getElementById('shopView').style.display='block';
+  document.getElementById('nav-builder').classList.remove('active');
+  document.getElementById('nav-shop').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showShop(){if(state.view!=='shop')goToShop();}
+function switchBuilderTab(type){
+  state.builderTab=type;
+  document.querySelectorAll('.sel-tab').forEach(t=>t.classList.toggle('active',t.dataset.btype===type));
+  renderSelectorGrid();
+}
+function renderBuilderView(){renderOutfitSlots();renderScoreDisplay();renderSelectorGrid();renderAIPicks();renderSavedOutfits();}
+function renderOutfitSlots(){
+  const el=document.getElementById('outfitSlots');
+  if(!el) return;
+  const SLOTS=[{key:'clothing',label:'Clothing',icon:'👗'},{key:'shoes',label:'Shoes',icon:'👟'},{key:'jewelry',label:'Jewelry',icon:'💎'}];
+  el.innerHTML=SLOTS.map(s=>{
+    const item=state.outfit[s.key];
+    if(item) return `<div class="outfit-slot filled" onclick="switchBuilderTab('${s.key}')"><div class="slot-filled"><img src="${item.img||item.image}" alt="${item.name}"><div class="slot-filled-info"><div class="slot-filled-name">${item.name}</div><div class="slot-filled-price">$${parseFloat(item.price).toFixed(2)}</div></div><button class="slot-remove" onclick="event.stopPropagation();clearSlot('${s.key}')">✕</button></div></div>`;
+    return `<div class="outfit-slot" onclick="switchBuilderTab('${s.key}')"><div class="slot-empty"><div class="slot-empty-icon">${s.icon}</div><div class="slot-empty-label">${s.label}</div></div></div>`;
+  }).join('');
+}
+function clearSlot(key){state.outfit[key]=null;renderBuilderView();}
+function renderScoreDisplay(){
+  const el=document.getElementById('scoreDisplay');
+  if(!el) return;
+  const hasAny=state.outfit.clothing||state.outfit.shoes||state.outfit.jewelry;
+  if(!hasAny){el.innerHTML='';return;}
+  const sc=calcOutfitScore();
+  const strokeColor=sc>=85?'#4caf50':sc>=70?'#C9A96E':'#e74c3c';
+  const rating=sc>=90?'Perfect ✦':sc>=80?'Excellent':sc>=70?'Great':sc>=60?'Good':'Developing';
+  const desc=sc>=85?'Harmonious palette and occasion alignment.':sc>=70?'Strong combination. Add jewelry for polish.':'Good foundation — refine color harmony.';
+  const circ=2*Math.PI*28;
+  el.innerHTML=`<div class="score-display"><div class="score-ring"><svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="28" fill="none" stroke="rgba(201,169,110,.1)" stroke-width="4"/><circle cx="36" cy="36" r="28" fill="none" stroke="${strokeColor}" stroke-width="4" stroke-dasharray="${sc/100*circ} ${circ}" stroke-linecap="round"/></svg><div class="score-ring-num">${sc}</div></div><div><div class="score-text-title">${rating}</div><div class="score-text-desc">${desc}</div></div></div>`;
+}
+
+// ── UPDATED: renderSelectorGrid — now gender-aware ────────
+function renderSelectorGrid() {
+  const el = document.getElementById('selectorGrid');
+  if (!el) return;
+
+  // Filter by type AND gender
+  const items = PRODUCTS.filter(p => {
+    if (p.type !== state.builderTab) return false;
+    const g = getProductGender(p);
+    if (state.builderGender === 'male'   && g === 'female') return false;
+    if (state.builderGender === 'female' && g === 'male')   return false;
+    if (state.builderGender === 'unisex' && g !== 'unisex') return false;
+    return true;
+  });
+
+  const base = state.outfit.clothing;
+
+  if (items.length === 0) {
+    el.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--mist);font-size:13px">
+      No ${state.builderGender} items available in ${state.builderTab}.<br>
+      <button onclick="setBuilderGender('female')" style="margin-top:12px;background:none;border:1px solid rgba(201,169,110,.3);color:var(--gold);padding:8px 16px;cursor:pointer;font-family:inherit;font-size:11px">Show All Styles</button>
+    </div>`;
+    return;
+  }
+
+  el.innerHTML = items.map(item => {
+    const isSelected = state.outfit[item.type]?.id === item.id;
+    const sc = (base && item.type !== 'clothing') ? aiScore(base, item) : null;
+    return `<div class="sel-item ${isSelected?'selected':''}" onclick="selectBuilderItem(${item.id})">
+      <div class="sel-item-img"><img src="${item.img||item.image}" alt="${item.name}" loading="lazy"></div>
+      <div class="sel-item-info">
+        <div class="sel-item-name">${item.name}</div>
+        <div class="sel-item-price">$${parseFloat(item.price).toFixed(2)}</div>
+      </div>
+      ${sc!==null?`<div class="sel-ai-score">${sc}%</div>`:''}
+      ${isSelected?'<div class="sel-check">✦</div>':''}
+    </div>`;
+  }).join('');
+}
+
+function selectBuilderItem(id){
+  const item=PRODUCTS.find(x=>x.id===id);
+  if(!item) return;
+  state.outfit[item.type]=item;
+  if(item.type==='clothing') switchBuilderTab('shoes');
+  else if(item.type==='shoes') switchBuilderTab('jewelry');
+  renderOutfitSlots();renderScoreDisplay();renderAIPicks();renderSelectorGrid();
+  showToast(`${item.name} added to outfit`);
+}
+function renderAIPicks(){
+  const sec=document.getElementById('aiPicksSection');
+  const grid=document.getElementById('aiPicksGrid');
+  if(!sec||!grid) return;
+  if(!state.outfit.clothing){sec.style.display='none';return;}
+  sec.style.display='block';
+  const base=state.outfit.clothing;
+  // Also respect gender in AI picks
+  const picks=PRODUCTS.filter(p=>{
+    if(p.type==='clothing') return false;
+    const g=getProductGender(p);
+    if(state.builderGender==='male'   && g==='female') return false;
+    if(state.builderGender==='female' && g==='male')   return false;
+    return true;
+  }).map(p=>({...p,sc:aiScore(base,p)})).sort((a,b)=>b.sc-a.sc).slice(0,6);
+  grid.innerHTML=picks.map(item=>`<div class="ai-pick-item" onclick="selectBuilderItem(${item.id})"><div class="ai-pick-img"><img src="${item.img||item.image}" alt="${item.name}" loading="lazy"><div class="ai-pick-score">${item.sc}%</div></div><div class="ai-pick-name">${item.name}</div></div>`).join('');
+}
+function saveOutfit(){
+  const{clothing,shoes,jewelry}=state.outfit;
+  if(!clothing&&!shoes&&!jewelry){showToast('Select at least one item first.');return;}
+  const sc=calcOutfitScore();
+  state.savedOutfits.unshift({id:Date.now(),clothing,shoes,jewelry,score:sc,date:new Date().toLocaleDateString()});
+  if(state.savedOutfits.length>10) state.savedOutfits=state.savedOutfits.slice(0,10);
+  saveOutfits();renderSavedOutfits();
+  showToast(`Outfit saved — Score: ${sc}%`);
+}
+function loadSavedOutfit(id){
+  const o=state.savedOutfits.find(x=>x.id===id);
+  if(!o) return;
+  state.outfit={clothing:o.clothing,shoes:o.shoes,jewelry:o.jewelry};
+  renderBuilderView();showToast('Outfit loaded');
+}
+function renderSavedOutfits(){
+  const sec=document.getElementById('savedOutfitsSection');
+  const list=document.getElementById('savedOutfitsList');
+  if(!sec||!list) return;
+  if(state.savedOutfits.length===0){sec.style.display='none';return;}
+  sec.style.display='block';
+  list.innerHTML=state.savedOutfits.map(o=>{
+    const bc=o.score>=85?'#2E7D52':o.score>=70?'#8B6F3A':'#7a3030';
+    return `<div class="saved-outfit-card" onclick="loadSavedOutfit(${o.id})"><div class="saved-thumb">${['clothing','shoes','jewelry'].map(k=>o[k]?`<img src="${o[k].img||o[k].image}" alt="">`:`<div class="saved-thumb-empty"></div>`).join('')}</div><div class="saved-info"><div class="saved-score-badge" style="background:${bc}20;color:${bc};border:1px solid ${bc}50">${o.score}%</div><div class="saved-date">${o.date}</div></div><button class="saved-load">Load →</button></div>`;
+  }).join('');
+}
+function addOutfitToCart(){
+  const{clothing,shoes,jewelry}=state.outfit;
+  let n=0;
+  [clothing,shoes,jewelry].filter(Boolean).forEach(item=>{addToCart(item.id);n++;});
+  if(n===0) showToast('Select items first.');
+  else showToast(`${n} piece${n!==1?'s':''} added to bag`);
+}
+
+// ─── TOAST ────────────────────────────────────────────────
+function showToast(msg){
+  const container=document.getElementById('toastContainer');
+  const el=document.createElement('div');
+  el.className='toast';
+  el.innerHTML=`<span class="toast-icon">✦</span><span>${msg}</span>`;
+  container.prepend(el);
+  setTimeout(()=>{el.classList.add('toast-out');setTimeout(()=>el.remove(),300);},3200);
+}
+
+// ─── MARQUEE ──────────────────────────────────────────────
+function initMarquee(){
+  const items=['Color Harmony AI','Occasion Matching','Style Scoring','32 Curated Pieces','AI Outfit Builder','Free Shipping $50+','Smart Recommendations','Wishlist','Color Harmony AI','Occasion Matching','Style Scoring','32 Curated Pieces','AI Outfit Builder','Free Shipping $50+','Smart Recommendations','Wishlist'];
+  const track=document.getElementById('marqueeTrack');
+  if(!track) return;
+  track.innerHTML=items.map((item,i)=>`<span class="marquee-item"><span class="marquee-dot"></span>${i%3===0?`<span>${item}</span>`:item}</span>`).join('');
+}
+
+function scrollToProducts(){
+  if(state.view!=='shop'){goToShop();setTimeout(scrollToProducts,300);return;}
+  const el=document.getElementById('productsSection');
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function subscribeNewsletter(e){e.preventDefault();showToast("Welcome to The Edit — you're subscribed.");e.target.reset();}
+
+function initReveal(){
+  const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal();closeCart();closeAuthModal();closeUserMenu();}
+});
+document.addEventListener('click',e=>{
+  const wrap=document.getElementById('userMenuWrap');
+  if(wrap&&!wrap.contains(e.target)) closeUserMenu();
+});
+window.addEventListener('scroll',()=>{
+  const h=document.getElementById('header');
+  if(h) h.style.borderBottomColor=window.scrollY>60?'rgba(201,169,110,.18)':'rgba(201,169,110,.12)';
+});
+
+// ─── INIT ─────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded',()=>{
+  initMarquee();
+  updateCartUI();
+  updateAuthUI();
+  initReveal();
+  loadProductsFromAPI();
+  setTimeout(()=>{document.querySelectorAll('.reveal').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<window.innerHeight)el.classList.add('visible');});},100);
+});
+</script>
+<script src="js/ai-assistant.js"></script>
+</body>
+</html>
+ENDOFFILE
+echo "File written: $(wc -l < /home/claude/index_fixed.html) lines"

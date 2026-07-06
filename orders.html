@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleSync — My Orders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0D0D0D;--ink2:#1C1C1C;--ink3:#2A2A2A;--gold:#C9A96E;--gold2:#E8CC96;--gold3:#8B6F3A;--cream:#F5EDD6;--cream2:#EDE0C4;--mist:#9A9080;--danger:#C0392B;--success:#2E7D52;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--ease:cubic-bezier(0.23,1,0.32,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--ink);color:var(--cream);min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.35}
+
+.header{position:sticky;top:0;z-index:100;background:rgba(13,13,13,.92);backdrop-filter:blur(24px);border-bottom:1px solid rgba(201,169,110,.12);padding:0 40px}
+.header-inner{display:flex;align-items:center;height:72px;gap:32px}
+.logo{text-decoration:none;font-family:var(--serif);font-size:24px;color:var(--cream)}
+.logo span{color:var(--gold)}
+.logo-sub{font-size:7px;letter-spacing:3px;color:var(--mist);text-transform:uppercase;margin-top:2px}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:16px}
+.back-link{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mist);text-decoration:none;transition:color .2s}
+.back-link:hover{color:var(--gold)}
+.user-name{font-size:12px;color:var(--gold);font-weight:600}
+.logout-btn{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;background:transparent;border:1px solid rgba(192,57,43,.3);color:var(--danger);padding:7px 14px;cursor:pointer;transition:all .2s;font-family:var(--sans)}
+.logout-btn:hover{background:rgba(192,57,43,.1)}
+
+.page{max-width:1100px;margin:0 auto;padding:60px 40px}
+.page-header{margin-bottom:48px}
+.page-eyebrow{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.page-eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--gold)}
+.page-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);color:var(--cream);font-weight:400}
+
+.tabs{display:flex;gap:0;border-bottom:1px solid rgba(201,169,110,.1);margin-bottom:40px}
+.tab{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:none;border:none;color:var(--mist);padding:14px 28px;cursor:pointer;position:relative;transition:color .2s}
+.tab::after{content:'';position:absolute;bottom:-1px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.tab:hover{color:var(--cream)}
+.tab.active{color:var(--gold)}
+.tab.active::after{width:100%}
+
+/* ORDERS */
+.orders-empty{text-align:center;padding:80px 20px}
+.orders-empty-icon{font-size:48px;margin-bottom:16px;opacity:.4}
+.orders-empty h3{font-family:var(--serif);font-size:2rem;color:var(--cream);margin-bottom:12px;font-weight:400}
+.orders-empty p{color:var(--mist);margin-bottom:24px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--ink);padding:13px 28px;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;transition:background .25s}
+.btn-primary:hover{background:var(--gold2)}
+
+.order-card{background:var(--ink2);border:1px solid rgba(201,169,110,.1);margin-bottom:16px;overflow:hidden;transition:border-color .25s}
+.order-card:hover{border-color:rgba(201,169,110,.25)}
+.order-card-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid rgba(201,169,110,.08);cursor:pointer}
+.order-id{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mist)}
+.order-id strong{color:var(--gold);font-size:14px}
+.order-meta{display:flex;align-items:center;gap:24px}
+.order-date{font-size:12px;color:var(--mist)}
+.order-total{font-family:var(--serif);font-size:20px;color:var(--cream)}
+.order-status{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;border-radius:1px}
+.status-pending{background:rgba(201,169,110,.1);color:var(--gold);border:1px solid rgba(201,169,110,.2)}
+.status-processing{background:rgba(59,130,246,.1);color:#60a5fa;border:1px solid rgba(59,130,246,.2)}
+.status-shipped{background:rgba(139,92,246,.1);color:#a78bfa;border:1px solid rgba(139,92,246,.2)}
+.status-delivered{background:rgba(46,125,82,.1);color:#6fcf97;border:1px solid rgba(46,125,82,.2)}
+.status-cancelled{background:rgba(192,57,43,.1);color:#e74c3c;border:1px solid rgba(192,57,43,.2)}
+.order-chevron{font-size:16px;color:var(--mist);transition:transform .3s}
+.order-chevron.open{transform:rotate(180deg)}
+
+.order-card-body{padding:24px;display:none}
+.order-card-body.open{display:block}
+
+/* TRACKING TIMELINE */
+.tracking-timeline{display:flex;align-items:flex-start;gap:0;margin-bottom:28px;position:relative;overflow-x:auto;padding-bottom:4px}
+.tracking-step{display:flex;flex-direction:column;align-items:center;flex:1;min-width:100px;position:relative}
+.tracking-step::before{content:'';position:absolute;top:16px;left:50%;width:100%;height:2px;background:rgba(201,169,110,.1)}
+.tracking-step:last-child::before{display:none}
+.tracking-step.done::before{background:var(--gold3)}
+.tracking-dot{width:32px;height:32px;border-radius:50%;border:2px solid rgba(201,169,110,.2);background:var(--ink3);display:flex;align-items:center;justify-content:center;font-size:13px;position:relative;z-index:1;margin-bottom:10px;transition:all .3s}
+.tracking-step.done .tracking-dot{border-color:var(--gold);background:rgba(201,169,110,.1);color:var(--gold)}
+.tracking-step.active .tracking-dot{border-color:var(--gold);background:var(--gold);color:var(--ink)}
+.tracking-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mist);text-align:center}
+.tracking-step.done .tracking-label,.tracking-step.active .tracking-label{color:var(--cream)}
+
+.order-items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:20px}
+.order-item{display:flex;gap:12px;align-items:center;background:var(--ink3);padding:12px;border:1px solid rgba(201,169,110,.07)}
+.order-item-img{width:56px;height:68px;object-fit:cover;flex-shrink:0}
+.order-item-info{}
+.order-item-name{font-size:13px;color:var(--cream);margin-bottom:4px;line-height:1.3}
+.order-item-meta{font-size:11px;color:var(--mist)}
+.order-item-price{font-size:13px;color:var(--gold);margin-top:4px}
+
+/* PROFILE */
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.profile-card{background:var(--ink2);border:1px solid rgba(201,169,110,.1);padding:28px}
+.profile-card-title{font-size:9px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.profile-card-title::after{content:'';flex:1;height:1px;background:rgba(201,169,110,.1)}
+.profile-field{margin-bottom:16px}
+.profile-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mist);margin-bottom:6px}
+.profile-input{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(201,169,110,.15);color:var(--cream);font-family:var(--sans);font-size:14px;padding:11px 14px;outline:none;transition:border-color .25s}
+.profile-input:focus{border-color:var(--gold)}
+.profile-input:disabled{opacity:.5;cursor:not-allowed}
+.profile-save{background:var(--gold);color:var(--ink);border:none;font-family:var(--sans);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:12px 24px;cursor:pointer;transition:background .25s;margin-top:8px}
+.profile-save:hover{background:var(--gold2)}
+
+.stat-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
+.stat-card{background:var(--ink2);border:1px solid rgba(201,169,110,.1);padding:24px;text-align:center}
+.stat-card-num{font-family:var(--serif);font-size:2.5rem;color:var(--gold);font-weight:300}
+.stat-card-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mist);margin-top:4px}
+
+/* LOADING */
+.loading{text-align:center;padding:60px;color:var(--mist)}
+.loading-spinner{width:40px;height:40px;border:2px solid rgba(201,169,110,.1);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* TOAST */
+.toast-container{position:fixed;bottom:28px;right:28px;z-index:9000;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--ink2);color:var(--cream);border:1px solid rgba(201,169,110,.2);padding:14px 20px;font-size:13px;display:flex;align-items:center;gap:10px;min-width:260px;animation:toastIn .4s var(--ease)}
+.toast-icon{color:var(--gold)}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+
+@media(max-width:768px){.page{padding:40px 20px}.profile-grid{grid-template-columns:1fr}.stat-cards{grid-template-columns:1fr 1fr}.header{padding:0 20px}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="/StyleSync/">
+      <div>STYLE<span>SYNC</span></div>
+      <div class="logo-sub">AI Outfit Coordination</div>
+    </a>
+    <div class="header-right">
+      <a class="back-link" href="/StyleSync/">← Back to Shop</a>
+      <span class="user-name" id="userName"></span>
+      <button class="logout-btn" onclick="logout()">Sign Out</button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <div class="page-header">
+    <div class="page-eyebrow">Your Account</div>
+    <div class="page-title" id="pageTitle">My Orders</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('orders')">My Orders</button>
+    <button class="tab" onclick="switchTab('profile')">Profile</button>
+  </div>
+
+  <!-- ORDERS TAB -->
+  <div id="ordersTab">
+    <div id="ordersContent">
+      <div class="loading"><div class="loading-spinner"></div>Loading your orders...</div>
+    </div>
+  </div>
+
+  <!-- PROFILE TAB -->
+  <div id="profileTab" style="display:none">
+    <div class="stat-cards" id="statCards">
+      <div class="stat-card"><div class="stat-card-num" id="statOrders">0</div><div class="stat-card-label">Total Orders</div></div>
+      <div class="stat-card"><div class="stat-card-num" id="statSpent">$0</div><div class="stat-card-label">Total Spent</div></div>
+      <div class="stat-card"><div class="stat-card-num" id="statWishlist">0</div><div class="stat-card-label">Wishlist Items</div></div>
+    </div>
+    <div class="profile-grid">
+      <div class="profile-card">
+        <div class="profile-card-title">Personal Info</div>
+        <div class="profile-field">
+          <div class="profile-label">Full Name</div>
+          <input class="profile-input" type="text" id="profileName" placeholder="Your name">
+        </div>
+        <div class="profile-field">
+          <div class="profile-label">Email Address</div>
+          <input class="profile-input" type="email" id="profileEmail" placeholder="your@email.com" disabled>
+        </div>
+        <button class="profile-save" onclick="saveProfile()">Save Changes</button>
+      </div>
+      <div class="profile-card">
+        <div class="profile-card-title">Change Password</div>
+        <div class="profile-field">
+          <div class="profile-label">Current Password</div>
+          <input class="profile-input" type="password" id="currentPass" placeholder="Current password">
+        </div>
+        <div class="profile-field">
+          <div class="profile-label">New Password</div>
+          <input class="profile-input" type="password" id="newPass" placeholder="Min 6 characters">
+        </div>
+        <button class="profile-save" onclick="changePassword()">Update Password</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ─── AUTH CHECK ───────────────────────────────────────────
+const user = JSON.parse(localStorage.getItem('ss_user') || 'null');
+const token = localStorage.getItem('ss_token') || null;
+
+if (!user || !token) {
+  window.location.href = '/StyleSync/login.html';
+}
+
+// ─── INIT ─────────────────────────────────────────────────
+document.getElementById('userName').textContent = user ? user.name : '';
+if (user) {
+  document.getElementById('profileName').value = user.name || '';
+  document.getElementById('profileEmail').value = user.email || '';
+}
+
+const wishlist = JSON.parse(localStorage.getItem('ss_wishlist') || '[]');
+document.getElementById('statWishlist').textContent = wishlist.length;
+
+// ─── TABS ─────────────────────────────────────────────────
+function switchTab(tab) {
+  document.getElementById('ordersTab').style.display = tab==='orders' ? 'block' : 'none';
+  document.getElementById('profileTab').style.display = tab==='profile' ? 'block' : 'none';
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', (i===0&&tab==='orders')||(i===1&&tab==='profile')));
+  document.getElementById('pageTitle').textContent = tab==='orders' ? 'My Orders' : 'My Profile';
+}
+
+// ─── LOAD ORDERS ─────────────────────────────────────────
+async function loadOrders() {
+  try {
+    const res = await fetch('/StyleSync/api/orders.php', {
+      headers: {'Authorization': 'Bearer ' + token}
+    });
+    const data = await res.json();
+    if (data.success) {
+      renderOrders(data.data);
+    } else {
+      document.getElementById('ordersContent').innerHTML = `<div class="orders-empty"><div class="orders-empty-icon">📦</div><h3>No orders yet</h3><p>Start shopping to see your orders here.</p><a class="btn-primary" href="/StyleSync/">Shop Collection</a></div>`;
+    }
+  } catch(err) {
+    document.getElementById('ordersContent').innerHTML = `<div class="orders-empty"><div class="orders-empty-icon">⚠️</div><h3>Could not load orders</h3><p>Please check your connection and try again.</p></div>`;
+  }
+}
+
+function renderOrders(orders) {
+  const el = document.getElementById('ordersContent');
+  if (!orders || orders.length === 0) {
+    el.innerHTML = `<div class="orders-empty"><div class="orders-empty-icon">📦</div><h3>No orders yet</h3><p>Your order history will appear here after your first purchase.</p><a class="btn-primary" href="/StyleSync/">Shop Collection</a></div>`;
+    // Update stats
+    document.getElementById('statOrders').textContent = '0';
+    document.getElementById('statSpent').textContent = '$0';
+    return;
+  }
+  // Update stats
+  const totalSpent = orders.reduce((s,o) => s + parseFloat(o.total_price||0), 0);
+  document.getElementById('statOrders').textContent = orders.length;
+  document.getElementById('statSpent').textContent = '$' + totalSpent.toFixed(0);
+
+  el.innerHTML = orders.map(order => {
+    const statusClass = 'status-' + (order.status||'pending');
+    const date = new Date(order.created_at).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});
+    return `
+    <div class="order-card">
+      <div class="order-card-header" onclick="toggleOrder(${order.id})">
+        <div class="order-id">Order <strong>#${order.id}</strong></div>
+        <div class="order-meta">
+          <span class="order-date">${date}</span>
+          <span class="order-status ${statusClass}">${order.status||'pending'}</span>
+          <span class="order-total">$${parseFloat(order.total_price).toFixed(2)}</span>
+          <span class="order-chevron" id="chevron-${order.id}">▾</span>
+        </div>
+      </div>
+      <div class="order-card-body" id="body-${order.id}">
+        ${renderTracking(order.status)}
+        <div style="font-size:11px;color:var(--mist);margin-bottom:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase">${order.total_items||order.item_types||0} Item(s) — $${parseFloat(order.total_price).toFixed(2)}</div>
+        <button onclick="loadOrderItems(${order.id})" style="background:transparent;border:1px solid rgba(201,169,110,.2);color:var(--mist);font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:8px 16px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='rgba(201,169,110,.2)';this.style.color='var(--mist)'">View Items</button>
+        <div id="items-${order.id}"></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderTracking(status) {
+  const steps = [
+    {key:'pending', label:'Order Placed', icon:'📋'},
+    {key:'processing', label:'Processing', icon:'⚙️'},
+    {key:'shipped', label:'Shipped', icon:'🚚'},
+    {key:'delivered', label:'Delivered', icon:'✅'},
+  ];
+  const statusOrder = ['pending','processing','shipped','delivered'];
+  const currentIdx = statusOrder.indexOf(status);
+  return `
+  <div class="tracking-timeline">
+    ${steps.map((step,i) => {
+      const isDone = i < currentIdx;
+      const isActive = i === currentIdx;
+      return `<div class="tracking-step ${isDone?'done':''} ${isActive?'active':''}">
+        <div class="tracking-dot">${step.icon}</div>
+        <div class="tracking-label">${step.label}</div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function toggleOrder(id) {
+  const body = document.getElementById('body-' + id);
+  const chevron = document.getElementById('chevron-' + id);
+  body.classList.toggle('open');
+  chevron.classList.toggle('open');
+}
+
+async function loadOrderItems(orderId) {
+  const el = document.getElementById('items-' + orderId);
+  el.innerHTML = '<div style="padding:16px;color:var(--mist);font-size:13px">Loading items...</div>';
+  try {
+    const res = await fetch(`/StyleSync/api/orders.php?id=${orderId}`, {
+      headers: {'Authorization': 'Bearer ' + token}
+    });
+    const data = await res.json();
+    if (data.success && data.data.items) {
+      el.innerHTML = `<div class="order-items-grid" style="margin-top:16px">
+        ${data.data.items.map(item => `
+          <div class="order-item">
+            <img class="order-item-img" src="${item.image}" alt="${item.product_name}" onerror="this.style.display='none'">
+            <div class="order-item-info">
+              <div class="order-item-name">${item.product_name}</div>
+              <div class="order-item-meta">Qty: ${item.quantity}</div>
+              <div class="order-item-price">$${parseFloat(item.price).toFixed(2)}</div>
+            </div>
+          </div>`).join('')}
+      </div>`;
+    }
+  } catch(err) {
+    el.innerHTML = '<div style="padding:16px;color:var(--danger);font-size:12px">Could not load items.</div>';
+  }
+}
+
+// ─── PROFILE ──────────────────────────────────────────────
+async function saveProfile() {
+  const name = document.getElementById('profileName').value.trim();
+  if (!name) { showToast('Please enter your name.'); return; }
+  try {
+    const res = await fetch('/StyleSync/api/auth.php?action=profile', {
+      method: 'PUT',
+      headers: {'Content-Type':'application/json','Authorization':'Bearer '+token},
+      body: JSON.stringify({name})
+    });
+    const data = await res.json();
+    if (data.success) {
+      const updatedUser = {...user, name};
+      localStorage.setItem('ss_user', JSON.stringify(updatedUser));
+      document.getElementById('userName').textContent = name;
+      showToast('Profile updated successfully!');
+    } else {
+      showToast(data.message || 'Update failed.');
+    }
+  } catch(err) {
+    showToast('Connection error.');
+  }
+}
+
+async function changePassword() {
+  const current = document.getElementById('currentPass').value;
+  const newPass = document.getElementById('newPass').value;
+  if (!current||!newPass) { showToast('Please fill in both password fields.'); return; }
+  if (newPass.length < 6) { showToast('New password must be at least 6 characters.'); return; }
+  try {
+    const res = await fetch('/StyleSync/api/auth.php?action=profile', {
+      method: 'PUT',
+      headers: {'Content-Type':'application/json','Authorization':'Bearer '+token},
+      body: JSON.stringify({name: user.name, current_password: current, new_password: newPass})
+    });
+    const data = await res.json();
+    if (data.success) {
+      showToast('Password updated successfully!');
+      document.getElementById('currentPass').value = '';
+      document.getElementById('newPass').value = '';
+    } else {
+      showToast(data.message || 'Password update failed.');
+    }
+  } catch(err) {
+    showToast('Connection error.');
+  }
+}
+
+// ─── LOGOUT ───────────────────────────────────────────────
+function logout() {
+  localStorage.removeItem('ss_user');
+  localStorage.removeItem('ss_token');
+  window.location.href = '/StyleSync/';
+}
+
+// ─── TOAST ────────────────────────────────────────────────
+function showToast(msg) {
+  const c = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<span class="toast-icon">✦</span><span>${msg}</span>`;
+  c.prepend(el);
+  setTimeout(()=>el.remove(), 3000);
+}
+
+// ─── INIT ─────────────────────────────────────────────────
+loadOrders();
+</script>
+</body>
+</html>

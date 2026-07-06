@@ -1,0 +1,55 @@
+RewriteEngine On
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+
+## ============================================================
+## STYLESYNC — APACHE CONFIGURATION
+## File: .htaccess (place in project root)
+## ============================================================
+
+Options -Indexes
+Options -MultiViews
+
+RewriteEngine On
+RewriteBase /stylesync-backend/
+
+## ── Security Headers ─────────────────────────────────────
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization"
+</IfModule>
+
+## ── Block direct access to config/utils ─────────────────
+RewriteRule ^config/   - [F,L]
+RewriteRule ^utils/    - [F,L]
+RewriteRule ^middleware/ - [F,L]
+
+## ── Block .php files in uploads ─────────────────────────
+RewriteRule ^uploads/.*\.php$ - [F,L]
+
+## ── Allow OPTIONS requests (CORS preflight) ─────────────
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^ - [L]
+
+## ── Redirect API calls cleanly (optional) ───────────────
+## Example: /api/products → /api/products.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/([a-zA-Z_]+)$ api/$1.php [QSA,L]
+
+## ── PHP Configuration ────────────────────────────────────
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+    php_value error_log logs/php_errors.log
+    php_value upload_max_filesize 10M
+    php_value post_max_size 12M
+    php_value max_execution_time 30
+</IfModule>

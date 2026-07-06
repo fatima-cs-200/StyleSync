@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleSync — Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#0D0D0D; --ink2:#1C1C1C; --ink3:#2A2A2A;
+  --gold:#C9A96E; --gold2:#E8CC96; --gold3:#8B6F3A;
+  --cream:#F5EDD6; --cream2:#EDE0C4; --mist:#9A9080;
+  --danger:#C0392B; --success:#2E7D52;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(0.23,1,0.32,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--ink);color:var(--cream);min-height:100vh;display:flex;flex-direction:column}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.35}
+
+/* HEADER */
+.header{padding:20px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(201,169,110,.1)}
+.logo{text-decoration:none;font-family:var(--serif);font-size:24px;color:var(--cream)}
+.logo span{color:var(--gold)}
+.logo-sub{font-size:7px;letter-spacing:3px;color:var(--mist);text-transform:uppercase;margin-top:2px}
+.back-btn{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mist);text-decoration:none;transition:color .2s;display:flex;align-items:center;gap:8px}
+.back-btn:hover{color:var(--gold)}
+
+/* MAIN LAYOUT */
+.main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 73px)}
+
+/* LEFT PANEL */
+.left-panel{position:relative;overflow:hidden;background:linear-gradient(135deg,#0D0D0D,#141420);display:flex;align-items:center;justify-content:center;padding:60px}
+.left-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&fit=crop') center/cover no-repeat;opacity:.15}
+.left-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,169,110,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,.04) 1px,transparent 1px);background-size:60px 60px}
+.left-orb{position:absolute;width:500px;height:500px;top:-100px;right:-100px;background:radial-gradient(circle,rgba(201,169,110,.06),transparent 70%);border-radius:50%;filter:blur(60px)}
+.left-content{position:relative;z-index:2;max-width:400px}
+.left-eyebrow{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;gap:12px}
+.left-eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--gold)}
+.left-title{font-family:var(--serif);font-size:clamp(2.5rem,4vw,4rem);font-weight:300;color:var(--cream);line-height:1;margin-bottom:20px}
+.left-title em{font-style:italic;color:var(--gold);display:block}
+.left-desc{font-size:14px;color:var(--mist);line-height:1.8;font-weight:300;margin-bottom:40px}
+.left-features{display:flex;flex-direction:column;gap:16px}
+.left-feature{display:flex;align-items:center;gap:14px}
+.left-feature-icon{width:36px;height:36px;border:1px solid rgba(201,169,110,.2);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:16px;flex-shrink:0}
+.left-feature-text{font-size:12px;color:var(--mist);line-height:1.5}
+.left-feature-text strong{color:var(--cream2);display:block;font-size:13px;margin-bottom:2px}
+
+/* RIGHT PANEL */
+.right-panel{display:flex;align-items:center;justify-content:center;padding:60px 80px;background:var(--ink2)}
+.auth-box{width:100%;max-width:420px}
+.auth-tabs{display:flex;gap:0;border-bottom:1px solid rgba(201,169,110,.1);margin-bottom:32px}
+.auth-tab{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:none;border:none;color:var(--mist);padding:12px 24px;cursor:pointer;position:relative;transition:color .2s}
+.auth-tab::after{content:'';position:absolute;bottom:-1px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.auth-tab.active{color:var(--gold)}
+.auth-tab.active::after{width:100%}
+.auth-title{font-family:var(--serif);font-size:2.2rem;font-weight:400;color:var(--cream);margin-bottom:8px}
+.auth-sub{font-size:13px;color:var(--mist);margin-bottom:28px;font-weight:300}
+.auth-form{display:flex;flex-direction:column;gap:18px}
+.auth-field{display:flex;flex-direction:column;gap:7px}
+.auth-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mist)}
+.auth-input{background:rgba(255,255,255,.05);border:1px solid rgba(201,169,110,.15);color:var(--cream);font-family:var(--sans);font-size:14px;padding:13px 16px;outline:none;transition:border-color .25s;border-radius:0}
+.auth-input:focus{border-color:var(--gold)}
+.auth-input::placeholder{color:rgba(154,144,128,.5)}
+.auth-submit{background:var(--gold);color:var(--ink);border:none;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:16px;cursor:pointer;transition:background .25s;margin-top:4px}
+.auth-submit:hover{background:var(--gold2)}
+.auth-submit:disabled{opacity:.6;cursor:not-allowed}
+.auth-divider{display:flex;align-items:center;gap:16px;font-size:11px;color:var(--mist);letter-spacing:1px;text-transform:uppercase}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:rgba(201,169,110,.1)}
+.auth-msg{font-size:12px;padding:12px 16px;border-radius:0}
+.auth-error{background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.3);color:#e74c3c}
+.auth-success{background:rgba(46,125,82,.1);border:1px solid rgba(46,125,82,.3);color:#6fcf97}
+.auth-switch{font-size:13px;color:var(--mist);text-align:center;margin-top:20px}
+.auth-switch a{color:var(--gold);cursor:pointer;text-decoration:underline}
+
+/* TOAST */
+.toast-container{position:fixed;bottom:28px;right:28px;z-index:9000;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--ink2);color:var(--cream);border:1px solid rgba(201,169,110,.2);padding:14px 20px;font-size:13px;display:flex;align-items:center;gap:10px;min-width:260px;animation:toastIn .4s var(--ease)}
+.toast-icon{color:var(--gold)}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+
+@media(max-width:768px){
+  .main{grid-template-columns:1fr}
+  .left-panel{display:none}
+  .right-panel{padding:40px 24px}
+  .header{padding:16px 24px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="/StyleSync/">
+    <div>STYLE<span>SYNC</span></div>
+    <div class="logo-sub">AI Outfit Coordination</div>
+  </a>
+  <a class="back-btn" href="/StyleSync/">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Back to Shop
+  </a>
+</header>
+
+<main class="main">
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <div class="left-bg"></div>
+    <div class="left-grid"></div>
+    <div class="left-orb"></div>
+    <div class="left-content">
+      <div class="left-eyebrow">Your Style Journey</div>
+      <h1 class="left-title">
+        <span>Style</span>
+        <em>Smarter.</em>
+        <span>Shop Better.</span>
+      </h1>
+      <p class="left-desc">Join StyleSync to unlock the full power of AI-powered outfit coordination. Save your looks, track orders, and build your perfect wardrobe.</p>
+      <div class="left-features">
+        <div class="left-feature">
+          <div class="left-feature-icon">◈</div>
+          <div class="left-feature-text">
+            <strong>Persistent Cart & Wishlist</strong>
+            Your saved items follow you across devices.
+          </div>
+        </div>
+        <div class="left-feature">
+          <div class="left-feature-icon">✦</div>
+          <div class="left-feature-text">
+            <strong>Order Tracking</strong>
+            Real-time updates on every purchase you make.
+          </div>
+        </div>
+        <div class="left-feature">
+          <div class="left-feature-icon">◉</div>
+          <div class="left-feature-text">
+            <strong>Saved Outfits</strong>
+            Build and save unlimited AI-scored outfit combinations.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+    <div class="auth-box">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTab" onclick="switchTab('login')">Sign In</button>
+        <button class="auth-tab" id="registerTab" onclick="switchTab('register')">Create Account</button>
+      </div>
+
+      <div id="authMessage"></div>
+
+      <!-- LOGIN -->
+      <div id="loginSection">
+        <h2 class="auth-title">Welcome Back</h2>
+        <p class="auth-sub">Sign in to your StyleSync account.</p>
+        <div class="auth-form">
+          <div class="auth-field">
+            <label class="auth-label">Email Address</label>
+            <input class="auth-input" type="email" id="loginEmail" placeholder="your@email.com" onkeydown="if(event.key==='Enter')doLogin()">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label">Password</label>
+            <input class="auth-input" type="password" id="loginPassword" placeholder="Your password" onkeydown="if(event.key==='Enter')doLogin()">
+          </div>
+          <button class="auth-submit" id="loginBtn" onclick="doLogin()">Sign In to StyleSync</button>
+        </div>
+        <div class="auth-switch">Don't have an account? <a onclick="switchTab('register')">Create one free</a></div>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="registerSection" style="display:none">
+        <h2 class="auth-title">Join StyleSync</h2>
+        <p class="auth-sub">Create your account and start building perfect outfits.</p>
+        <div class="auth-form">
+          <div class="auth-field">
+            <label class="auth-label">Full Name</label>
+            <input class="auth-input" type="text" id="regName" placeholder="Your full name">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label">Email Address</label>
+            <input class="auth-input" type="email" id="regEmail" placeholder="your@email.com">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label">Password</label>
+            <input class="auth-input" type="password" id="regPassword" placeholder="Minimum 6 characters">
+          </div>
+          <button class="auth-submit" id="registerBtn" onclick="doRegister()">Create My Account</button>
+        </div>
+        <div class="auth-switch">Already have an account? <a onclick="switchTab('login')">Sign in</a></div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+function switchTab(tab) {
+  document.getElementById('loginSection').style.display = tab==='login' ? 'block' : 'none';
+  document.getElementById('registerSection').style.display = tab==='register' ? 'block' : 'none';
+  document.getElementById('loginTab').classList.toggle('active', tab==='login');
+  document.getElementById('registerTab').classList.toggle('active', tab==='register');
+  document.getElementById('authMessage').innerHTML = '';
+}
+
+function showMsg(msg, type='error') {
+  document.getElementById('authMessage').innerHTML = `<div class="auth-msg auth-${type}" style="margin-bottom:16px">${msg}</div>`;
+}
+
+function showToast(msg) {
+  const c = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<span class="toast-icon">✦</span><span>${msg}</span>`;
+  c.prepend(el);
+  setTimeout(()=>el.remove(), 3000);
+}
+
+async function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const btn = document.getElementById('loginBtn');
+  if (!email || !password) { showMsg('Please fill in all fields.'); return; }
+  btn.disabled = true; btn.textContent = 'Signing In...';
+  try {
+    const res = await fetch('/StyleSync/api/auth.php?action=login', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({email, password})
+    });
+    const data = await res.json();
+    if (data.success) {
+      localStorage.setItem('ss_user', JSON.stringify(data.data.user));
+      localStorage.setItem('ss_token', data.data.token);
+      showMsg(`Welcome back, ${data.data.user.name}! Redirecting...`, 'success');
+      setTimeout(()=>{ window.location.href = '/StyleSync/'; }, 1200);
+    } else {
+      showMsg(data.message || 'Invalid email or password.');
+      btn.disabled = false; btn.textContent = 'Sign In to StyleSync';
+    }
+  } catch(err) {
+    showMsg('Connection error. Is XAMPP running?');
+    btn.disabled = false; btn.textContent = 'Sign In to StyleSync';
+  }
+}
+
+async function doRegister() {
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const password = document.getElementById('regPassword').value;
+  const btn = document.getElementById('registerBtn');
+  if (!name||!email||!password) { showMsg('Please fill in all fields.'); return; }
+  if (password.length < 6) { showMsg('Password must be at least 6 characters.'); return; }
+  btn.disabled = true; btn.textContent = 'Creating Account...';
+  try {
+    const res = await fetch('/StyleSync/api/auth.php?action=register', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({name, email, password})
+    });
+    const data = await res.json();
+    if (data.success) {
+      localStorage.setItem('ss_user', JSON.stringify(data.data.user));
+      localStorage.setItem('ss_token', data.data.token);
+      showMsg(`Account created! Welcome, ${data.data.user.name}! Redirecting...`, 'success');
+      setTimeout(()=>{ window.location.href = '/StyleSync/'; }, 1200);
+    } else {
+      showMsg(data.message || 'Registration failed. Try again.');
+      btn.disabled = false; btn.textContent = 'Create My Account';
+    }
+  } catch(err) {
+    showMsg('Connection error. Is XAMPP running?');
+    btn.disabled = false; btn.textContent = 'Create My Account';
+  }
+}
+
+// If already logged in, redirect
+if (localStorage.getItem('ss_user')) {
+  window.location.href = '/StyleSync/';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleSync — Checkout</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#0D0D0D; --ink2:#1C1C1C; --ink3:#2A2A2A; --ink4:#333;
+  --gold:#C9A96E; --gold2:#E8CC96; --gold3:#8B6F3A;
+  --cream:#F5EDD6; --cream2:#EDE0C4; --mist:#9A9080;
+  --danger:#C0392B; --success:#2E7D52;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(0.23,1,0.32,1);
+  --ease2:cubic-bezier(0.16,1,0.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ink);color:var(--cream);min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.35}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--ink2)}
+::-webkit-scrollbar-thumb{background:var(--gold3);border-radius:2px}
+
+/* HEADER */
+.header{position:sticky;top:0;z-index:100;background:rgba(13,13,13,.95);backdrop-filter:blur(24px);border-bottom:1px solid rgba(201,169,110,.12);padding:0 40px}
+.header-inner{display:flex;align-items:center;height:68px;gap:24px}
+.logo{text-decoration:none;display:flex;flex-direction:column}
+.logo-text{font-family:var(--serif);font-size:22px;color:var(--cream)}
+.logo-text span{color:var(--gold)}
+.logo-sub{font-size:6px;letter-spacing:3px;color:var(--mist);text-transform:uppercase;margin-top:2px}
+.header-steps{flex:1;display:flex;align-items:center;justify-content:center;gap:0}
+.step{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mist)}
+.step.active{color:var(--gold)}
+.step.done{color:var(--success)}
+.step-num{width:26px;height:26px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.step.active .step-num{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.step.done .step-num{background:var(--success);color:#fff;border-color:var(--success)}
+.step-line{width:60px;height:1px;background:rgba(201,169,110,.15);margin:0 8px}
+.step-line.done{background:var(--success)}
+.header-back{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mist);text-decoration:none;transition:color .2s;white-space:nowrap}
+.header-back:hover{color:var(--gold)}
+
+/* LAYOUT */
+.checkout-layout{max-width:1200px;margin:0 auto;padding:48px 40px;display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:start}
+
+/* FORMS */
+.checkout-left{}
+.section-block{background:var(--ink2);border:1px solid rgba(201,169,110,.1);padding:32px;margin-bottom:20px;transition:border-color .3s}
+.section-block:hover{border-color:rgba(201,169,110,.2)}
+.section-block-title{font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;gap:12px}
+.section-block-title::after{content:'';flex:1;height:1px;background:rgba(201,169,110,.1)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid.full{grid-template-columns:1fr}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.span2{grid-column:span 2}
+.label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mist)}
+.input{background:rgba(255,255,255,.05);border:1px solid rgba(201,169,110,.15);color:var(--cream);font-family:var(--sans);font-size:14px;padding:12px 16px;outline:none;transition:all .25s;width:100%}
+.input:focus{border-color:var(--gold);background:rgba(201,169,110,.04)}
+.input::placeholder{color:rgba(154,144,128,.4)}
+.input.error{border-color:var(--danger)}
+.error-msg{font-size:11px;color:#e74c3c;margin-top:2px}
+select.input{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239A9080' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+select.input option{background:var(--ink2);color:var(--cream)}
+
+/* PAYMENT */
+.payment-options{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.payment-option{position:relative;cursor:pointer}
+.payment-option input[type=radio]{position:absolute;opacity:0;width:0;height:0}
+.payment-card{border:1px solid rgba(201,169,110,.15);padding:16px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;transition:all .25s;background:rgba(255,255,255,.02)}
+.payment-option input:checked + .payment-card{border-color:var(--gold);background:rgba(201,169,110,.07)}
+.payment-card:hover{border-color:rgba(201,169,110,.3)}
+.payment-icon{font-size:24px}
+.payment-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mist)}
+.payment-option input:checked + .payment-card .payment-label{color:var(--gold)}
+.payment-check{width:18px;height:18px;border:1px solid rgba(201,169,110,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.payment-option input:checked + .payment-card .payment-check{background:var(--gold);border-color:var(--gold)}
+.payment-option input:checked + .payment-card .payment-check::after{content:'✓';font-size:11px;color:var(--ink);font-weight:700}
+
+/* CARD FIELDS */
+.card-fields{margin-top:20px;display:none}
+.card-fields.visible{display:block}
+.card-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+
+/* ORDER SUMMARY */
+.checkout-right{position:sticky;top:88px}
+.summary-box{background:var(--ink2);border:1px solid rgba(201,169,110,.12);overflow:hidden}
+.summary-header{padding:24px 28px;border-bottom:1px solid rgba(201,169,110,.08);display:flex;align-items:center;justify-content:space-between}
+.summary-title{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--cream)}
+.summary-count{font-size:11px;color:var(--mist)}
+.summary-items{padding:20px 28px;max-height:320px;overflow-y:auto}
+.summary-items::-webkit-scrollbar{width:3px}
+.summary-items::-webkit-scrollbar-thumb{background:var(--gold3)}
+.summary-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(201,169,110,.06)}
+.summary-item:last-child{border-bottom:none}
+.summary-item-img{width:64px;height:76px;object-fit:cover;flex-shrink:0;background:var(--ink3)}
+.summary-item-info{flex:1}
+.summary-item-name{font-family:var(--serif);font-size:15px;color:var(--cream);margin-bottom:4px;line-height:1.3}
+.summary-item-meta{font-size:11px;color:var(--mist);text-transform:capitalize;margin-bottom:6px}
+.summary-item-qty{font-size:11px;color:var(--mist)}
+.summary-item-price{font-size:15px;color:var(--gold2);align-self:flex-start;white-space:nowrap;font-weight:500}
+.summary-divider{height:1px;background:rgba(201,169,110,.08);margin:0 28px}
+.summary-totals{padding:20px 28px}
+.total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px}
+.total-row-label{color:var(--mist)}
+.total-row-val{color:var(--cream2)}
+.total-row.shipping .total-row-val{color:var(--success)}
+.total-row.grand{margin-top:16px;padding-top:16px;border-top:1px solid rgba(201,169,110,.12);margin-bottom:0}
+.total-row.grand .total-row-label{font-family:var(--serif);font-size:18px;color:var(--cream);font-weight:400}
+.total-row.grand .total-row-val{font-family:var(--serif);font-size:26px;color:var(--gold2);font-weight:400}
+.promo-wrap{padding:0 28px 20px;display:flex;gap:0}
+.promo-input{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(201,169,110,.12);border-right:none;color:var(--cream);font-family:var(--sans);font-size:12px;padding:10px 14px;outline:none;transition:border-color .25s}
+.promo-input:focus{border-color:var(--gold)}
+.promo-input::placeholder{color:rgba(154,144,128,.4)}
+.promo-btn{background:transparent;border:1px solid rgba(201,169,110,.2);color:var(--mist);font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:10px 16px;cursor:pointer;transition:all .25s;white-space:nowrap}
+.promo-btn:hover{border-color:var(--gold);color:var(--gold)}
+.checkout-btn{width:100%;padding:18px;background:var(--gold);color:var(--ink);border:none;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:10px;margin:0 28px 28px;width:calc(100% - 56px)}
+.checkout-btn:hover{background:var(--gold2)}
+.checkout-btn:disabled{opacity:.6;cursor:not-allowed}
+.checkout-btn .btn-spinner{width:16px;height:16px;border:2px solid rgba(13,13,13,.3);border-top-color:var(--ink);border-radius:50%;animation:spin .7s linear infinite;display:none}
+.checkout-btn.loading .btn-spinner{display:block}
+.checkout-btn.loading .btn-text{display:none}
+.secure-badges{display:flex;align-items:center;justify-content:center;gap:16px;padding:0 28px 24px;font-size:10px;color:var(--mist)}
+.badge{display:flex;align-items:center;gap:5px}
+
+/* SUCCESS PAGE */
+.success-page{display:none;max-width:600px;margin:80px auto;padding:0 40px;text-align:center}
+.success-page.show{display:block}
+.success-icon{width:80px;height:80px;background:rgba(46,125,82,.1);border:1px solid rgba(46,125,82,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 28px;animation:popIn .5s var(--ease2)}
+@keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.success-title{font-family:var(--serif);font-size:3rem;font-weight:300;color:var(--cream);margin-bottom:12px}
+.success-sub{font-size:14px;color:var(--mist);line-height:1.8;margin-bottom:32px;font-weight:300}
+.success-order-box{background:var(--ink2);border:1px solid rgba(201,169,110,.15);padding:28px;margin-bottom:32px;text-align:left}
+.success-order-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(201,169,110,.07);font-size:13px}
+.success-order-row:last-child{border-bottom:none}
+.success-order-label{color:var(--mist)}
+.success-order-val{color:var(--cream2);font-weight:500}
+.success-order-val.gold{color:var(--gold)}
+.success-actions{display:flex;gap:12px;justify-content:center}
+.btn-gold{background:var(--gold);color:var(--ink);border:none;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:14px 28px;cursor:pointer;transition:background .25s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-gold:hover{background:var(--gold2)}
+.btn-outline{background:transparent;color:var(--cream);border:1px solid rgba(201,169,110,.3);font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:13px 27px;cursor:pointer;transition:all .25s;text-decoration:none;display:inline-flex;align-items:center}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+/* EMPTY CART */
+.empty-checkout{text-align:center;padding:100px 40px;max-width:500px;margin:0 auto}
+.empty-checkout h2{font-family:var(--serif);font-size:2.5rem;color:var(--cream);margin-bottom:16px;font-weight:400}
+.empty-checkout p{color:var(--mist);margin-bottom:28px}
+
+/* TOAST */
+.toast-container{position:fixed;bottom:28px;right:28px;z-index:9000;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--ink2);color:var(--cream);border:1px solid rgba(201,169,110,.2);padding:14px 20px;font-size:13px;display:flex;align-items:center;gap:10px;min-width:260px;animation:toastIn .4s var(--ease);box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.toast.error-toast{border-color:rgba(192,57,43,.3)}
+.toast-icon{color:var(--gold);font-size:16px;flex-shrink:0}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:1024px){.checkout-layout{grid-template-columns:1fr}.checkout-right{position:static}}
+@media(max-width:768px){.checkout-layout{padding:32px 20px}.header{padding:0 20px}.payment-options{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.span2{grid-column:span 1}.header-steps{display:none}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="/StyleSync/">
+      <div class="logo-text">STYLE<span>SYNC</span></div>
+      <div class="logo-sub">AI Outfit Coordination</div>
+    </a>
+    <div class="header-steps">
+      <div class="step active" id="step1">
+        <div class="step-num">1</div>
+        <span>Delivery</span>
+      </div>
+      <div class="step-line" id="line1"></div>
+      <div class="step" id="step2">
+        <div class="step-num">2</div>
+        <span>Payment</span>
+      </div>
+      <div class="step-line" id="line2"></div>
+      <div class="step" id="step3">
+        <div class="step-num">3</div>
+        <span>Confirm</span>
+      </div>
+    </div>
+    <a class="header-back" href="/StyleSync/">← Back to Shop</a>
+  </div>
+</header>
+
+<!-- EMPTY CART STATE -->
+<div class="empty-checkout" id="emptyState" style="display:none">
+  <div style="font-size:64px;margin-bottom:24px;opacity:.4">◽</div>
+  <h2>Your bag is empty</h2>
+  <p>Add some pieces to your cart before checking out.</p>
+  <a class="btn-gold" href="/StyleSync/">Shop Collection</a>
+</div>
+
+<!-- CHECKOUT LAYOUT -->
+<div class="checkout-layout" id="checkoutLayout">
+
+  <!-- LEFT: FORMS -->
+  <div class="checkout-left">
+
+    <!-- CONTACT INFO -->
+    <div class="section-block">
+      <div class="section-block-title">Contact Information</div>
+      <div class="form-grid">
+        <div class="field">
+          <label class="label">First Name</label>
+          <input class="input" type="text" id="firstName" placeholder="Fatima">
+          <span class="error-msg" id="err-firstName"></span>
+        </div>
+        <div class="field">
+          <label class="label">Last Name</label>
+          <input class="input" type="text" id="lastName" placeholder="Ameen">
+          <span class="error-msg" id="err-lastName"></span>
+        </div>
+        <div class="field span2">
+          <label class="label">Email Address</label>
+          <input class="input" type="email" id="email" placeholder="your@email.com">
+          <span class="error-msg" id="err-email"></span>
+        </div>
+        <div class="field span2">
+          <label class="label">Phone Number</label>
+          <input class="input" type="tel" id="phone" placeholder="+92 300 0000000">
+          <span class="error-msg" id="err-phone"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHIPPING ADDRESS -->
+    <div class="section-block">
+      <div class="section-block-title">Shipping Address</div>
+      <div class="form-grid">
+        <div class="field span2">
+          <label class="label">Street Address</label>
+          <input class="input" type="text" id="address" placeholder="House/Flat No, Street Name">
+          <span class="error-msg" id="err-address"></span>
+        </div>
+        <div class="field span2">
+          <label class="label">Apartment / Suite (Optional)</label>
+          <input class="input" type="text" id="apartment" placeholder="Apartment, suite, unit, etc.">
+        </div>
+        <div class="field">
+          <label class="label">City</label>
+          <input class="input" type="text" id="city" placeholder="Karachi">
+          <span class="error-msg" id="err-city"></span>
+        </div>
+        <div class="field">
+          <label class="label">Province</label>
+          <select class="input" id="province">
+            <option value="">Select Province</option>
+            <option value="Sindh">Sindh</option>
+            <option value="Punjab">Punjab</option>
+            <option value="KPK">Khyber Pakhtunkhwa</option>
+            <option value="Balochistan">Balochistan</option>
+            <option value="Islamabad">Islamabad (Federal)</option>
+          </select>
+          <span class="error-msg" id="err-province"></span>
+        </div>
+        <div class="field">
+          <label class="label">Postal Code</label>
+          <input class="input" type="text" id="postal" placeholder="75000">
+        </div>
+        <div class="field">
+          <label class="label">Country</label>
+          <input class="input" type="text" id="country" value="Pakistan" readonly style="opacity:.6">
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYMENT METHOD -->
+    <div class="section-block">
+      <div class="section-block-title">Payment Method</div>
+      <div class="payment-options">
+        <label class="payment-option">
+          <input type="radio" name="payment" value="card" checked onchange="toggleCardFields()">
+          <div class="payment-card">
+            <div class="payment-icon">💳</div>
+            <div class="payment-label">Credit Card</div>
+            <div class="payment-check"></div>
+          </div>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="payment" value="cod" onchange="toggleCardFields()">
+          <div class="payment-card">
+            <div class="payment-icon">💵</div>
+            <div class="payment-label">Cash on Delivery</div>
+            <div class="payment-check"></div>
+          </div>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="payment" value="easypaisa" onchange="toggleCardFields()">
+          <div class="payment-card">
+            <div class="payment-icon">📱</div>
+            <div class="payment-label">Easypaisa</div>
+            <div class="payment-check"></div>
+          </div>
+        </label>
+      </div>
+
+      <!-- CARD FIELDS -->
+      <div class="card-fields visible" id="cardFields">
+        <div class="field">
+          <label class="label">Card Number</label>
+          <input class="input" type="text" id="cardNum" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)">
+        </div>
+        <div class="card-row">
+          <div class="field">
+            <label class="label">Expiry Date</label>
+            <input class="input" type="text" id="cardExpiry" placeholder="MM / YY" maxlength="7" oninput="formatExpiry(this)">
+          </div>
+          <div class="field">
+            <label class="label">CVV</label>
+            <input class="input" type="text" id="cardCvv" placeholder="•••" maxlength="3">
+          </div>
+        </div>
+        <div class="field" style="margin-top:16px">
+          <label class="label">Name on Card</label>
+          <input class="input" type="text" id="cardName" placeholder="FATIMA AMEEN">
+        </div>
+      </div>
+
+      <!-- COD INFO -->
+      <div id="codInfo" style="display:none;margin-top:20px;background:rgba(201,169,110,.05);border:1px solid rgba(201,169,110,.15);padding:16px 20px">
+        <div style="font-size:12px;color:var(--cream2);line-height:1.7">
+          <strong style="color:var(--gold);display:block;margin-bottom:6px">Cash on Delivery</strong>
+          Pay with cash when your order arrives. Our delivery partner will collect payment at your doorstep. Available across Pakistan.
+        </div>
+      </div>
+
+      <!-- EASYPAISA INFO -->
+      <div id="easypaisaInfo" style="display:none;margin-top:20px;background:rgba(201,169,110,.05);border:1px solid rgba(201,169,110,.15);padding:16px 20px">
+        <div style="font-size:12px;color:var(--cream2);line-height:1.7">
+          <strong style="color:var(--gold);display:block;margin-bottom:6px">Easypaisa Mobile Payment</strong>
+          Send payment to: <strong style="color:var(--cream)">0300-1234567</strong><br>
+          Account Name: StyleSync Fashion<br>
+          After sending, your order will be confirmed within 1 hour.
+        </div>
+      </div>
+    </div>
+
+    <!-- SPECIAL INSTRUCTIONS -->
+    <div class="section-block">
+      <div class="section-block-title">Special Instructions (Optional)</div>
+      <div class="field">
+        <textarea class="input" id="notes" rows="3" placeholder="Any special delivery instructions or gift message..." style="resize:vertical;min-height:80px"></textarea>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: ORDER SUMMARY -->
+  <div class="checkout-right">
+    <div class="summary-box">
+      <div class="summary-header">
+        <div class="summary-title">Order Summary</div>
+        <div class="summary-count" id="summaryCount">0 items</div>
+      </div>
+
+      <div class="summary-items" id="summaryItems"></div>
+
+      <div class="summary-divider"></div>
+
+      <div class="promo-wrap">
+        <input class="promo-input" type="text" id="promoCode" placeholder="Promo code">
+        <button class="promo-btn" onclick="applyPromo()">Apply</button>
+      </div>
+
+      <div class="summary-totals">
+        <div class="total-row">
+          <span class="total-row-label">Subtotal</span>
+          <span class="total-row-val" id="subtotalVal">$0.00</span>
+        </div>
+        <div class="total-row shipping">
+          <span class="total-row-label">Shipping</span>
+          <span class="total-row-val" id="shippingVal">Calculating...</span>
+        </div>
+        <div class="total-row" id="discountRow" style="display:none">
+          <span class="total-row-label">Discount</span>
+          <span class="total-row-val" style="color:#6fcf97" id="discountVal">-$0.00</span>
+        </div>
+        <div class="total-row grand">
+          <span class="total-row-label">Total</span>
+          <span class="total-row-val" id="grandTotal">$0.00</span>
+        </div>
+      </div>
+
+      <button class="checkout-btn" id="placeOrderBtn" onclick="placeOrder()">
+        <span class="btn-text">Place Order</span>
+        <div class="btn-spinner"></div>
+      </button>
+
+      <div class="secure-badges">
+        <div class="badge">🔒 <span>SSL Secure</span></div>
+        <div class="badge">✓ <span>Encrypted</span></div>
+        <div class="badge">🛡️ <span>Protected</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SUCCESS PAGE -->
+<div class="success-page" id="successPage">
+  <div class="success-icon">✓</div>
+  <h1 style="font-family:var(--serif);font-size:3rem;font-weight:300;color:var(--cream);margin-bottom:12px">Order Confirmed!</h1>
+  <p style="font-size:15px;color:var(--mist);line-height:1.8;margin-bottom:32px;font-weight:300">
+    Thank you for your order, <strong style="color:var(--cream2)" id="successName"></strong>!<br>
+    Your order has been placed successfully and will be processed shortly.
+  </p>
+  <div class="success-order-box" id="successOrderBox"></div>
+  <div class="success-actions">
+    <a class="btn-gold" href="/StyleSync/orders.html">
+      📦 Track My Order
+    </a>
+    <a class="btn-outline" href="/StyleSync/">
+      Continue Shopping
+    </a>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ─── STATE ────────────────────────────────────────────────
+const user = JSON.parse(localStorage.getItem('ss_user') || 'null');
+const token = localStorage.getItem('ss_token') || null;
+const cart = JSON.parse(localStorage.getItem('ss_cart') || '[]');
+let discount = 0;
+let promoApplied = false;
+
+// ─── AUTH CHECK ───────────────────────────────────────────
+if (!user || !token) {
+  window.location.href = '/StyleSync/login.html?redirect=checkout';
+}
+
+// ─── INIT ─────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  if (cart.length === 0) {
+    document.getElementById('checkoutLayout').style.display = 'none';
+    document.getElementById('emptyState').style.display = 'block';
+    return;
+  }
+
+  // Pre-fill user info
+  if (user) {
+    const nameParts = (user.name || '').split(' ');
+    document.getElementById('firstName').value = nameParts[0] || '';
+    document.getElementById('lastName').value = nameParts.slice(1).join(' ') || '';
+    document.getElementById('email').value = user.email || '';
+  }
+
+  renderSummary();
+});
+
+// ─── RENDER SUMMARY ───────────────────────────────────────
+function renderSummary() {
+  const itemsEl = document.getElementById('summaryItems');
+  const countEl = document.getElementById('summaryCount');
+  const subtotalEl = document.getElementById('subtotalVal');
+  const shippingEl = document.getElementById('shippingVal');
+  const grandEl = document.getElementById('grandTotal');
+
+  const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+  const subtotal = cart.reduce((s, i) => s + (parseFloat(i.price) * i.qty), 0);
+  const shipping = subtotal >= 50 ? 0 : 5.99;
+  const grand = subtotal + shipping - discount;
+
+  countEl.textContent = `${totalItems} item${totalItems !== 1 ? 's' : ''}`;
+  subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+  shippingEl.textContent = shipping === 0 ? 'FREE ✓' : `$${shipping.toFixed(2)}`;
+  grandEl.textContent = `$${grand.toFixed(2)}`;
+
+  itemsEl.innerHTML = cart.map(item => `
+    <div class="summary-item">
+      <img class="summary-item-img" src="${item.img || item.image}" alt="${item.name}"
+        onerror="this.style.background='var(--ink3)';this.style.display='flex'">
+      <div class="summary-item-info">
+        <div class="summary-item-name">${item.name}</div>
+        <div class="summary-item-meta">${item.type} · ${item.color}</div>
+        <div class="summary-item-qty">Qty: ${item.qty}</div>
+      </div>
+      <div class="summary-item-price">$${(parseFloat(item.price) * item.qty).toFixed(2)}</div>
+    </div>
+  `).join('');
+}
+
+// ─── PAYMENT TOGGLE ───────────────────────────────────────
+function toggleCardFields() {
+  const selected = document.querySelector('input[name="payment"]:checked').value;
+  document.getElementById('cardFields').className = 'card-fields' + (selected === 'card' ? ' visible' : '');
+  document.getElementById('codInfo').style.display = selected === 'cod' ? 'block' : 'none';
+  document.getElementById('easypaisaInfo').style.display = selected === 'easypaisa' ? 'block' : 'none';
+}
+
+// ─── CARD FORMATTING ──────────────────────────────────────
+function formatCard(input) {
+  let val = input.value.replace(/\D/g, '').substring(0, 16);
+  input.value = val.replace(/(.{4})/g, '$1 ').trim();
+}
+
+function formatExpiry(input) {
+  let val = input.value.replace(/\D/g, '').substring(0, 4);
+  if (val.length >= 2) val = val.substring(0, 2) + ' / ' + val.substring(2);
+  input.value = val;
+}
+
+// ─── PROMO CODE ───────────────────────────────────────────
+function applyPromo() {
+  const code = document.getElementById('promoCode').value.trim().toUpperCase();
+  const promos = { 'STYLE10': 10, 'FATIMA20': 20, 'FIRST15': 15 };
+
+  if (promoApplied) { showToast('Promo already applied!'); return; }
+  if (!code) { showToast('Enter a promo code'); return; }
+
+  if (promos[code]) {
+    discount = promos[code];
+    promoApplied = true;
+    document.getElementById('discountRow').style.display = 'flex';
+    document.getElementById('discountVal').textContent = `-$${discount.toFixed(2)}`;
+    renderSummary();
+    showToast(`✓ Promo code applied! $${discount} off`);
+  } else {
+    showToast('Invalid promo code', true);
+  }
+}
+
+// ─── VALIDATION ───────────────────────────────────────────
+function validateForm() {
+  let valid = true;
+  const required = [
+    { id: 'firstName', msg: 'First name required' },
+    { id: 'lastName', msg: 'Last name required' },
+    { id: 'email', msg: 'Email required' },
+    { id: 'phone', msg: 'Phone number required' },
+    { id: 'address', msg: 'Address required' },
+    { id: 'city', msg: 'City required' },
+    { id: 'province', msg: 'Province required' },
+  ];
+
+  required.forEach(field => {
+    const input = document.getElementById(field.id);
+    const err = document.getElementById('err-' + field.id);
+    if (!input || !input.value.trim()) {
+      if (input) input.classList.add('error');
+      if (err) err.textContent = field.msg;
+      valid = false;
+    } else {
+      input.classList.remove('error');
+      if (err) err.textContent = '';
+    }
+  });
+
+  // Email validation
+  const email = document.getElementById('email');
+  if (email && email.value && !/\S+@\S+\.\S+/.test(email.value)) {
+    email.classList.add('error');
+    document.getElementById('err-email').textContent = 'Enter a valid email';
+    valid = false;
+  }
+
+  return valid;
+}
+
+// ─── PLACE ORDER ──────────────────────────────────────────
+async function placeOrder() {
+  if (!validateForm()) {
+    showToast('Please fill in all required fields', true);
+    document.querySelector('.input.error')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  const btn = document.getElementById('placeOrderBtn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  // Update steps
+  document.getElementById('step1').classList.remove('active');
+  document.getElementById('step1').classList.add('done');
+  document.getElementById('line1').classList.add('done');
+  document.getElementById('step2').classList.add('active');
+
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName = document.getElementById('lastName').value.trim();
+  const address = document.getElementById('address').value.trim();
+  const apartment = document.getElementById('apartment').value.trim();
+  const city = document.getElementById('city').value.trim();
+  const province = document.getElementById('province').value;
+  const postal = document.getElementById('postal').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const notes = document.getElementById('notes').value.trim();
+  const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+
+  const shippingAddress = [
+    `${firstName} ${lastName}`,
+    address + (apartment ? `, ${apartment}` : ''),
+    `${city}, ${province} ${postal}`,
+    'Pakistan',
+    `Phone: ${phone}`,
+    notes ? `Note: ${notes}` : ''
+  ].filter(Boolean).join(' | ');
+
+  try {
+    // Step 1: Clear backend cart
+    await fetch('/StyleSync/api/cart.php?action=clear', {
+      method: 'DELETE',
+      headers: { 'Authorization': 'Bearer ' + token }
+    });
+
+    // Step 2: Add items to backend cart
+    for (const item of cart) {
+      await fetch('/StyleSync/api/cart.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify({
+          product_id: parseInt(item.id),
+          quantity: parseInt(item.qty)
+        })
+      });
+    }
+
+    // Update steps
+    document.getElementById('step2').classList.remove('active');
+    document.getElementById('step2').classList.add('done');
+    document.getElementById('line2').classList.add('done');
+    document.getElementById('step3').classList.add('active');
+
+    // Step 3: Place order
+    const res = await fetch('/StyleSync/api/orders.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+      },
+      body: JSON.stringify({
+        shipping_address: shippingAddress,
+        payment_method: paymentMethod
+      })
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+      // Clear cart
+      localStorage.setItem('ss_cart', '[]');
+
+      // Show success
+      showSuccess(data.data, firstName, paymentMethod, shippingAddress);
+    } else {
+      throw new Error(data.message || 'Order failed');
+    }
+
+  } catch(err) {
+    console.error(err);
+    showToast('Error: ' + err.message, true);
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+}
+
+// ─── SHOW SUCCESS ─────────────────────────────────────────
+function showSuccess(order, name, paymentMethod, address) {
+  document.getElementById('checkoutLayout').style.display = 'none';
+  const successPage = document.getElementById('successPage');
+  successPage.classList.add('show');
+
+  document.getElementById('successName').textContent = name;
+
+  const subtotal = cart.reduce((s, i) => s + (parseFloat(i.price) * i.qty), 0);
+  const shipping = subtotal >= 50 ? 0 : 5.99;
+  const grand = subtotal + shipping - discount;
+
+  const paymentLabels = { card: 'Credit Card', cod: 'Cash on Delivery', easypaisa: 'Easypaisa' };
+
+  document.getElementById('successOrderBox').innerHTML = `
+    <div class="success-order-row">
+      <span class="success-order-label">Order ID</span>
+      <span class="success-order-val gold">#${order.id || Math.floor(Math.random()*10000)}</span>
+    </div>
+    <div class="success-order-row">
+      <span class="success-order-label">Items</span>
+      <span class="success-order-val">${cart.length} piece${cart.length !== 1 ? 's' : ''}</span>
+    </div>
+    <div class="success-order-row">
+      <span class="success-order-label">Payment</span>
+      <span class="success-order-val">${paymentLabels[paymentMethod] || paymentMethod}</span>
+    </div>
+    <div class="success-order-row">
+      <span class="success-order-label">Shipping to</span>
+      <span class="success-order-val">${document.getElementById('city').value}, ${document.getElementById('province').value}</span>
+    </div>
+    <div class="success-order-row">
+      <span class="success-order-label">Total Paid</span>
+      <span class="success-order-val gold" style="font-family:var(--serif);font-size:18px">$${grand.toFixed(2)}</span>
+    </div>
+    <div class="success-order-row">
+      <span class="success-order-label">Estimated Delivery</span>
+      <span class="success-order-val">3-5 Business Days</span>
+    </div>
+  `;
+
+  // Update step indicators
+  document.getElementById('step3').classList.remove('active');
+  document.getElementById('step3').classList.add('done');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── TOAST ────────────────────────────────────────────────
+function showToast(msg, isError = false) {
+  const container = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  el.className = 'toast' + (isError ? ' error-toast' : '');
+  el.innerHTML = `<span class="toast-icon">${isError ? '⚠️' : '✦'}</span><span>${msg}</span>`;
+  container.prepend(el);
+  setTimeout(() => el.remove(), 3500);
+}
+</script>
+</body>
+</html>
